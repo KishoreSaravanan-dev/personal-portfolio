@@ -1,0 +1,341 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+/* ── Custom Licensed Webfonts & Fallbacks ── */
+@font-face {
+  font-family: 'Taskor';
+  src: url('/fonts/taskor/taskor.woff2') format('woff2'),
+       url('/fonts/taskor/taskor.woff') format('woff'),
+       url('/fonts/taskor/taskor.otf') format('opentype'),
+       url('/fonts/taskor/taskor.ttf') format('truetype'),
+       local('Taskor');
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Bilderberg';
+  src: url('/fonts/bilderberg/bilderberg.woff2') format('woff2'),
+       url('/fonts/bilderberg/bilderberg.woff') format('woff'),
+       url('/fonts/bilderberg/bilderberg.otf') format('opentype'),
+       url('/fonts/bilderberg/bilderberg.ttf') format('truetype'),
+       local('Bilderberg');
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Bilderberg';
+  src: url('/fonts/bilderberg/bilderberg-italic.woff2') format('woff2'),
+       url('/fonts/bilderberg/bilderberg-italic.woff') format('woff'),
+       url('/fonts/bilderberg/bilderberg-italic.otf') format('opentype'),
+       url('/fonts/bilderberg/bilderberg-italic.ttf') format('truetype'),
+       local('Bilderberg-Italic');
+  font-weight: 300 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@custom-variant dark (&:is(.dark *));
+@custom-variant light (&:is(.light *));
+
+@theme inline {
+  --font-brand: var(--font-brand);
+  --font-editorial: var(--font-editorial);
+  --font-body: var(--font-body);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* ── Semantic Typography Variables (Identical across Dark and Light Themes) ── */
+:root {
+  --font-brand: 'Taskor', var(--font-sora), system-ui, -apple-system, sans-serif;
+  --font-editorial: 'Bilderberg', var(--font-playfair), 'Didot', 'Bodoni MT', 'Cinzel', Georgia, serif;
+  --font-body: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+/* ── Dark Palette (Default) ── */
+:root,
+.dark,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #080811;
+  --surface: #171528;
+  --surface-elevated: #1e1b34;
+  --foreground: #F8FAFC;
+  --primary: #A78BFA;
+  --primary-foreground: #080811;
+  --secondary: #22D3EE;
+  --secondary-foreground: #080811;
+  --muted: #171528;
+  --muted-foreground: #94A3B8;
+  --accent: #22D3EE;
+  --accent-foreground: #080811;
+  --destructive: #EF4444;
+  --border: rgba(167, 139, 250, 0.20);
+  --input: rgba(167, 139, 250, 0.25);
+  --ring: #A78BFA;
+  --card: #171528;
+  --card-foreground: #F8FAFC;
+  --popover: #171528;
+  --popover-foreground: #F8FAFC;
+  --radius: 0.75rem;
+
+  /* Global Liquid Glass Tokens (Dark) */
+  --glass-bg: rgba(23, 21, 40, 0.42);
+  --glass-bg-subtle: rgba(23, 21, 40, 0.25);
+  --glass-border: rgba(167, 139, 250, 0.20);
+  --glass-border-subtle: rgba(255, 255, 255, 0.10);
+  --glass-highlight: rgba(255, 255, 255, 0.12);
+  --glass-shadow: rgba(0, 0, 0, 0.45);
+  --glass-refract: rgba(167, 139, 250, 0.15);
+  --nav-bg: rgba(12, 13, 24, 0.78);
+}
+
+/* ── Light Palette ── */
+.light,
+[data-theme="light"] {
+  color-scheme: light;
+  --background: #F7F7F1;
+  --surface: #FFFFFF;
+  --surface-elevated: #EDECE4;
+  --foreground: #173B30;
+  --primary: #174936;
+  --primary-foreground: #F7F7F1;
+  --secondary: #2E9E8C;
+  --secondary-foreground: #FFFFFF;
+  --muted: #547267;
+  --muted-foreground: #47665B;
+  --accent: #A9D86E;
+  --accent-foreground: #173B30;
+  --destructive: #DC2626;
+  --border: rgba(23, 73, 54, 0.16);
+  --input: rgba(23, 73, 54, 0.20);
+  --ring: #174936;
+  --card: #FFFFFF;
+  --card-foreground: #173B30;
+  --popover: #FFFFFF;
+  --popover-foreground: #173B30;
+
+  /* Global Liquid Glass Tokens (Light) */
+  --glass-bg: rgba(255, 255, 255, 0.65);
+  --glass-bg-subtle: rgba(255, 255, 255, 0.45);
+  --glass-border: rgba(23, 73, 54, 0.16);
+  --glass-border-subtle: rgba(23, 73, 54, 0.08);
+  --glass-highlight: rgba(255, 255, 255, 0.85);
+  --glass-shadow: rgba(23, 73, 54, 0.12);
+  --glass-refract: rgba(46, 158, 140, 0.15);
+  --nav-bg: rgba(247, 247, 241, 0.82);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-primary/20 selection:text-foreground;
+    background-color: var(--background);
+    color: var(--foreground);
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  section[id],
+  footer[id] {
+    scroll-margin-top: 5.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ── Reusable Liquid Glass Utilities ── */
+@layer utilities {
+  .liquid-glass-surface {
+    background: var(--glass-bg-subtle);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 8px 32px var(--glass-shadow), inset 0 1px 0 var(--glass-highlight);
+    transition: border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .liquid-glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 16px 40px -12px var(--glass-shadow), inset 0 1px 0 var(--glass-highlight);
+    transition: border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+  }
+
+  .liquid-glass-card:hover {
+    border-color: var(--primary);
+    box-shadow: 0 20px 48px -10px var(--glass-shadow), inset 0 1px 0 var(--glass-highlight);
+  }
+
+  .liquid-glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(28px) saturate(190%);
+    -webkit-backdrop-filter: blur(28px) saturate(190%);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 24px 50px -15px var(--glass-shadow), inset 0 1px 1px var(--glass-highlight);
+    transition: border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .liquid-glass-button {
+    background: var(--glass-bg-subtle);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 4px 18px -4px var(--glass-shadow), inset 0 1px 0 var(--glass-highlight);
+    color: var(--foreground);
+    transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .liquid-glass-button:hover {
+    background: var(--glass-bg);
+    border-color: var(--primary);
+    box-shadow: 0 6px 24px -2px var(--glass-shadow), inset 0 1px 0 var(--glass-highlight);
+  }
+
+  .text-gradient {
+    background: linear-gradient(
+      120deg,
+      var(--primary) 0%,
+      var(--secondary) 45%,
+      var(--foreground) 75%,
+      var(--primary) 100%
+    );
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: text-shine 7s linear infinite;
+  }
+
+  /* Liquid Glass Wordmark styling */
+  /* ── Typography Utility Classes ── */
+  .font-brand {
+    font-family: var(--font-brand);
+    letter-spacing: 0.04em;
+  }
+
+  .font-editorial {
+    font-family: var(--font-editorial);
+  }
+
+  .font-body {
+    font-family: var(--font-body);
+  }
+
+  .liquid-wordmark {
+    font-family: var(--font-brand);
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+    position: relative;
+    user-select: none;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.95) 0%,
+      rgba(255, 255, 255, 0.45) 45%,
+      rgba(255, 255, 255, 0.12) 75%,
+      rgba(255, 255, 255, 0.5) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 20px 40px var(--glass-shadow));
+  }
+
+  [data-theme="light"] .liquid-wordmark {
+    background: linear-gradient(
+      180deg,
+      rgba(23, 73, 54, 0.95) 0%,
+      rgba(46, 158, 140, 0.65) 50%,
+      rgba(23, 73, 54, 0.25) 75%,
+      rgba(46, 158, 140, 0.8) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+@keyframes text-shine {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes float-subtle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-float-subtle {
+  animation: float-subtle 4.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-subtle,
+  .text-gradient {
+    animation: none !important;
+  }
+}

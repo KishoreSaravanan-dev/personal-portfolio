@@ -195,13 +195,6 @@ export function ProjectExplorer({ onSelectCaseStudy }: ProjectExplorerProps) {
                   width={320}
                 />
               </div>
-
-              {/* Subtitle */}
-              <div className="mt-3.5 flex flex-col items-center text-center w-full">
-                <p className="text-xs font-semibold text-muted-foreground/80 tracking-wide">
-                  {folder.subtitle}
-                </p>
-              </div>
             </motion.div>
           )
         })}

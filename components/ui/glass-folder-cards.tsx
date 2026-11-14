@@ -573,7 +573,14 @@ const GLASS_FOLDER_CSS = `
   position: absolute;
   inset: 0;
   overflow: hidden;
-  background: linear-gradient(180deg, #2a2a2e 0%, #121214 100%);
+  background: linear-gradient(180deg, rgba(32, 34, 54, 0.9) 0%, rgba(18, 19, 32, 0.98) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.18);
+}
+.gf-root[data-tone="light"] .gf-back {
+  background: linear-gradient(180deg, rgba(248, 250, 253, 0.95) 0%, rgba(235, 240, 248, 0.98) 100%);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.9);
 }
 .gf-art {
   position: absolute;
@@ -805,8 +812,8 @@ canvas.gf-sheet-art[data-ready] { opacity: 1; filter: none; }
   width: 340px;
   height: 198px;
   z-index: 10;
-  -webkit-backdrop-filter: blur(24px) saturate(1.6);
-  backdrop-filter: blur(24px) saturate(1.6);
+  -webkit-backdrop-filter: blur(28px) saturate(1.8);
+  backdrop-filter: blur(28px) saturate(1.8);
   transform-origin: 50% 100%;
   transform: perspective(760px) rotateX(var(--gf-hinge));
   transition: transform .8s var(--gf-spring), translate 1s var(--gf-ease), opacity 1s var(--gf-ease);
@@ -814,19 +821,37 @@ canvas.gf-sheet-art[data-ready] { opacity: 1; filter: none; }
 .gf-tint {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(22, 22, 38, .35) 0%, rgba(17, 17, 33, .72) 46%, rgba(8, 8, 17, .96) 100%);
+}
+.gf-root[data-tone="dark"] .gf-tint {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.20) 0%,
+    rgba(255, 255, 255, 0.06) 42%,
+    rgba(167, 139, 250, 0.10) 100%
+  );
+  box-shadow: inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.45), inset 0 -1px 2px 0 rgba(0, 0, 0, 0.25);
+}
+.gf-root[data-tone="light"] .gf-tint {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(255, 255, 255, 0.55) 42%,
+    rgba(255, 255, 255, 0.72) 100%
+  );
+  box-shadow: inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 2px 0 rgba(0, 0, 0, 0.05);
 }
 .gf-spec {
   position: absolute;
   inset: 0;
-  background: radial-gradient(280px 220px at calc(50% + var(--gf-px) * 46%) calc(30% + var(--gf-py) * 40%), rgba(255, 255, 255, .35), rgba(255, 255, 255, 0) 70%);
+  background: radial-gradient(320px 240px at calc(50% + var(--gf-px) * 46%) calc(25% + var(--gf-py) * 40%), rgba(255, 255, 255, .5), rgba(255, 255, 255, 0) 70%);
   mix-blend-mode: screen;
-  opacity: .28;
+  opacity: .32;
   transition: background-position .6s var(--gf-ease);
   pointer-events: none;
 }
 .gf-front-rim { width: 340px; height: 198px; }
-.gf-front-rim path { stroke-width: 2.2; opacity: .7; transition: stroke-width .3s var(--gf-ease); }
+.gf-front-rim path { stroke-width: 1.6; stroke: rgba(255, 255, 255, 0.65); opacity: .88; transition: stroke-width .3s var(--gf-ease); }
+.gf-root[data-tone="light"] .gf-front-rim path { stroke: rgba(255, 255, 255, 0.95); opacity: .98; }
 
 .gf-hit {
   all: unset;
@@ -836,7 +861,7 @@ canvas.gf-sheet-art[data-ready] { opacity: 1; filter: none; }
   cursor: pointer;
 }
 .gf-hit:focus-visible ~ .gf-label .gf-title { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
-.gf-front:has(.gf-hit:focus-visible) .gf-front-rim path { stroke-width: 4; }
+.gf-front:has(.gf-hit:focus-visible) .gf-front-rim path { stroke-width: 3.5; }
 
 .gf-label {
   position: absolute;
@@ -848,50 +873,30 @@ canvas.gf-sheet-art[data-ready] { opacity: 1; filter: none; }
   pointer-events: none;
   color: var(--gf-ink);
 }
-.gf-root[data-place="bottom-left"] .gf-label { left: 26px; bottom: 26px; }
-.gf-root[data-place="top-left"] .gf-label { left: 26px; top: 32px; }
-.gf-root[data-place="top-right"] .gf-label { right: 28px; top: 48px; align-items: flex-start; }
+.gf-root[data-place="bottom-left"] .gf-label { left: 24px; bottom: 24px; }
+.gf-root[data-place="top-left"] .gf-label { left: 24px; top: 30px; }
+.gf-root[data-place="top-right"] .gf-label { right: 26px; top: 44px; align-items: flex-start; }
 .gf-title {
   font-size: 19px;
-  font-weight: 700;
+  font-weight: 800;
   line-height: 1.2;
   letter-spacing: -.02em;
   color: #ffffff;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+.gf-root[data-tone="light"] .gf-title {
+  color: #0f172a;
+  text-shadow: none;
 }
 .gf-meta {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 11px;
-  letter-spacing: .04em;
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-transform: uppercase;
   color: var(--gf-ink-soft);
   white-space: nowrap;
 }
-
-/* ---- action key ---------------------------------------------------- */
-.gf-key {
-  all: unset;
-  box-sizing: border-box;
-  position: absolute;
-  right: 20px;
-  bottom: 20px;
-  z-index: 12;
-  width: 52px;
-  height: 52px;
-  border-radius: 16px;
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  backdrop-filter: blur(12px);
-  color: #ffffff;
-  transition: transform .35s var(--gf-spring), background .25s var(--gf-ease);
-}
-.gf-key:hover {
-  background: rgba(255, 255, 255, 0.18);
-  transform: scale(1.06);
-}
-.gf-glyph { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 
 /* ---- pocket preview cards (shows what is inside when closed) -------- */
 .gf-pocket {
@@ -906,59 +911,72 @@ canvas.gf-sheet-art[data-ready] { opacity: 1; filter: none; }
 .gf-pocket-card {
   position: absolute;
   overflow: hidden;
-  border-radius: 10px;
-  background: #0d0e1b;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  box-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.75), 0 0 14px -2px var(--card-accent, rgba(167, 139, 250, 0.25));
-  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.4s ease;
+  border-radius: 12px;
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.45s ease;
   transform-origin: bottom center;
   display: flex;
   flex-direction: column;
 }
+.gf-root[data-tone="dark"] .gf-pocket-card {
+  background: #17182b;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.7), 0 0 16px -2px var(--card-accent, rgba(167, 139, 250, 0.35));
+}
+.gf-root[data-tone="light"] .gf-pocket-card {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 10px 24px -6px rgba(0, 0, 0, 0.14), 0 2px 8px rgba(0, 0, 0, 0.06);
+}
 .gf-pocket-card-0 {
-  left: 18px;
-  top: 14px;
-  width: 154px;
-  height: 122px;
-  transform: rotate(-4deg) translateY(0);
+  left: 20px;
+  top: 8px;
+  width: 156px;
+  height: 128px;
+  transform: rotate(-5deg) translateY(0);
   z-index: 4;
 }
 .gf-pocket-card-1 {
-  right: 18px;
-  top: 12px;
-  width: 154px;
-  height: 122px;
-  transform: rotate(3.5deg) translateY(-2px);
+  right: 20px;
+  top: 6px;
+  width: 156px;
+  height: 128px;
+  transform: rotate(4deg) translateY(-2px);
   z-index: 5;
 }
 .gf-pocket-card-single {
   left: 50%;
-  top: 14px;
+  top: 8px;
   width: 196px;
-  height: 124px;
+  height: 128px;
   transform: translateX(-50%) rotate(-1deg) translateY(0);
   z-index: 5;
 }
 .gf-root:hover .gf-pocket-card-0 {
-  transform: rotate(-6deg) translateY(-20px);
-  box-shadow: 0 20px 36px -4px rgba(0, 0, 0, 0.85), 0 0 24px -2px var(--card-accent, rgba(167, 139, 250, 0.45));
+  transform: rotate(-7.5deg) translateY(-24px);
+  box-shadow: 0 20px 36px -4px rgba(0, 0, 0, 0.85), 0 0 24px -2px var(--card-accent, rgba(167, 139, 250, 0.5));
 }
 .gf-root:hover .gf-pocket-card-1 {
-  transform: rotate(5.5deg) translateY(-22px);
-  box-shadow: 0 20px 36px -4px rgba(0, 0, 0, 0.85), 0 0 24px -2px var(--card-accent, rgba(167, 139, 250, 0.45));
+  transform: rotate(6.5deg) translateY(-26px);
+  box-shadow: 0 20px 36px -4px rgba(0, 0, 0, 0.85), 0 0 24px -2px var(--card-accent, rgba(167, 139, 250, 0.5));
 }
 .gf-root:hover .gf-pocket-card-single {
-  transform: translateX(-50%) translateY(-20px);
-  box-shadow: 0 20px 36px -4px rgba(0, 0, 0, 0.85), 0 0 24px -2px var(--card-accent, rgba(96, 165, 250, 0.45));
+  transform: translateX(-50%) translateY(-24px);
+  box-shadow: 0 20px 36px -4px rgba(0, 0, 0, 0.85), 0 0 24px -2px var(--card-accent, rgba(96, 165, 250, 0.5));
 }
 .gf-doc-header {
   position: relative;
   z-index: 3;
   padding: 5px 8px;
-  background: rgba(13, 14, 27, 0.95);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
   display: flex;
   align-items: center;
+}
+.gf-root[data-tone="dark"] .gf-doc-header {
+  background: rgba(23, 24, 43, 0.95);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+.gf-root[data-tone="light"] .gf-doc-header {
+  background: rgba(248, 250, 252, 0.95);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
 }
 .gf-doc-tab {
   display: flex;
@@ -975,11 +993,16 @@ canvas.gf-sheet-art[data-ready] { opacity: 1; filter: none; }
 .gf-doc-title {
   font-size: 11px;
   font-weight: 700;
-  color: #f1f5f9;
   letter-spacing: -0.01em;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+.gf-root[data-tone="dark"] .gf-doc-title {
+  color: #f1f5f9;
+}
+.gf-root[data-tone="light"] .gf-doc-title {
+  color: #0f172a;
 }
 .gf-doc-body {
   position: relative;
@@ -998,29 +1021,46 @@ canvas.gf-sheet-art[data-ready] { opacity: 1; filter: none; }
 .gf-pocket-scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(8, 8, 17, 0.1) 0%, rgba(8, 8, 17, 0.6) 60%, rgba(8, 8, 17, 0.9) 100%);
+  background: linear-gradient(180deg, rgba(8, 8, 17, 0.05) 0%, rgba(8, 8, 17, 0.4) 60%, rgba(8, 8, 17, 0.85) 100%);
+}
+.gf-root[data-tone="light"] .gf-pocket-scrim {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.2) 60%, rgba(255, 255, 255, 0.6) 100%);
 }
 
 .gf-open-affordance {
   position: absolute;
-  right: 24px;
-  bottom: 24px;
+  right: 20px;
+  bottom: 20px;
   z-index: 2;
-  width: 32px;
-  height: 32px;
+  width: 36px;
+  height: 36px;
   border-radius: 999px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  backdrop-filter: blur(8px);
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(12px);
   color: #ffffff;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
   transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.2s ease, border-color 0.2s ease;
   pointer-events: none;
 }
+.gf-root[data-tone="light"] .gf-open-affordance {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  color: #0f172a;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
 .gf-root:hover .gf-open-affordance {
-  transform: translateX(4px);
+  transform: translateX(3px) scale(1.08);
+  background: rgba(255, 255, 255, 0.25);
+  border-color: rgba(255, 255, 255, 0.55);
+}
+.gf-root[data-tone="light"]:hover .gf-open-affordance {
+  background: #ffffff;
+  border-color: rgba(0, 0, 0, 0.2);
+}
   background: rgba(255, 255, 255, 0.16);
   border-color: rgba(255, 255, 255, 0.35);
   box-shadow: 0 0 12px rgba(167, 139, 250, 0.3);
@@ -1451,20 +1491,6 @@ export function GlassFolder({
               )
             })}
           </div>
-
-          {/* Open/Close Action Indicator Button */}
-          <button
-            type="button"
-            className="gf-key"
-            aria-label={`${isOpen ? 'Close' : 'Open'} ${label}`}
-            onClick={() => setOpen(!isOpen)}
-          >
-            <ChevronRight
-              className={`h-5 w-5 transition-transform duration-300 ${
-                isOpen ? 'rotate-90 text-primary' : 'text-foreground/80'
-              }`}
-            />
-          </button>
         </div>
       </div>
     </div>

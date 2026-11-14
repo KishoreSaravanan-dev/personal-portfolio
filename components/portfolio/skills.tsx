@@ -8,8 +8,8 @@
  * License: MIT
  */
 
-import React from 'react'
-import { useReducedMotion } from 'framer-motion'
+import React, { useState, useEffect, useRef } from 'react'
+import { motion, useReducedMotion } from 'framer-motion'
 import {
   Code2,
   Server,
@@ -22,6 +22,7 @@ import {
 import { Section } from '@/components/ui/section'
 import { SectionHeader } from '@/components/ui/section-header'
 import { ContainerScroll, CardSticky } from '@/components/blocks/cards-stack'
+import { cn } from '@/lib/utils'
 
 interface SkillCategory {
   id: string
@@ -133,6 +134,37 @@ const SKILL_CATEGORIES: SkillCategory[] = [
 
 export function Skills() {
   const reduceMotion = useReducedMotion()
+  const [activeCardIndex, setActiveCardIndex] = useState(0)
+  const cardRefs = useRef<(HTMLDivElement | null)[]>([])
+
+  // Track active card based on individual sticky resting thresholds
+  useEffect(() => {
+    if (reduceMotion) return
+
+    const handleScroll = () => {
+      const isMobile = window.innerWidth < 640
+      const baseTop = isMobile ? 82 : 96
+      const incrementY = isMobile ? 14 : 20
+      let currentActive = 0
+
+      cardRefs.current.forEach((el, index) => {
+        if (!el) return
+        const stickyTarget = baseTop + index * incrementY
+        const rect = el.getBoundingClientRect()
+        // If this card has arrived at its sticky resting position, it is on top of the stack
+        if (rect.top <= stickyTarget + 15) {
+          currentActive = index
+        }
+      })
+
+      setActiveCardIndex(currentActive)
+    }
+
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    handleScroll()
+
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [reduceMotion])
 
   return (
     <Section id="skills" className="relative py-20" aria-label="Skills and Technical Stack">
@@ -160,6 +192,7 @@ export function Skills() {
       <ContainerScroll className="relative z-10 mx-auto max-w-4xl space-y-12 pb-16 sm:space-y-16 sm:pb-24">
         {SKILL_CATEGORIES.map((category, idx) => {
           const Icon = category.icon
+          const isStackedBehind = !reduceMotion && idx < activeCardIndex
 
           // Exact incremental geometry:
           // Desktop baseTop = 96px (comfortably clears floating navbar with 16px buffer), incrementY = 20px
@@ -170,6 +203,9 @@ export function Skills() {
           return (
             <CardSticky
               key={category.id}
+              ref={(el) => {
+                cardRefs.current[idx] = el
+              }}
               index={idx + 1}
               incrementY={20}
               incrementZ={10}
@@ -183,8 +219,18 @@ export function Skills() {
               }}
               className="w-full"
             >
-              {/* Liquid-Glass Card Surface */}
-              <div className="relative w-full overflow-hidden rounded-3xl liquid-glass-card p-6 shadow-2xl transition-all duration-300 sm:p-9">
+              {/* Solid Non-Ghosting Card Surface */}
+              <div
+                className={cn(
+                  'relative w-full overflow-hidden rounded-3xl transition-all duration-300',
+                  'border shadow-2xl',
+                  // 100% Opaque surface: completely eliminates underlying text ghosting
+                  'bg-[#0d0f22] dark:bg-[#0c0d1c] light:bg-white',
+                  'border-white/12 dark:border-white/12 light:border-slate-200/90',
+                  'shadow-[0_24px_50px_-12px_rgba(0,0,0,0.92)] dark:shadow-[0_24px_50px_-12px_rgba(0,0,0,0.95)] light:shadow-[0_24px_50px_-12px_rgba(0,0,0,0.08)]',
+                  isStackedBehind ? 'p-5 sm:p-6 opacity-90' : 'p-6 sm:p-9'
+                )}
+              >
                 {/* Top ambient highlight line */}
                 <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
 
@@ -200,7 +246,7 @@ export function Skills() {
                     <div className="flex items-center gap-3.5">
                       {/* Category Number & Icon Pill */}
                       <div
-                        className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[var(--glass-border)] bg-[var(--glass-bg)] shadow-inner"
+                        className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-white/10 dark:border-white/10 light:border-slate-200 bg-white/5 dark:bg-white/5 light:bg-slate-100 shadow-inner"
                         style={{ color: category.accent }}
                       >
                         <Icon className="h-5 w-5" />
@@ -238,31 +284,41 @@ export function Skills() {
                     </span>
                   </div>
 
-                  {/* Concise Description */}
-                  <p className="font-body text-sm sm:text-base leading-relaxed text-muted-foreground">
-                    {category.description}
-                  </p>
+                  {/* Body Content: Visible only when NOT stacked behind another card */}
+                  {!isStackedBehind && (
+                    <motion.div
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      transition={{ duration: 0.2 }}
+                      className="flex flex-col gap-6"
+                    >
+                      {/* Concise Description */}
+                      <p className="font-body text-sm sm:text-base leading-relaxed text-muted-foreground">
+                        {category.description}
+                      </p>
 
-                  {/* Technology Chips */}
-                  <div>
-                    <h4 className="mb-3 font-brand text-xs font-bold uppercase tracking-wider text-foreground/80">
-                      Verified Competencies
-                    </h4>
-                    <div className="flex flex-wrap gap-2.5">
-                      {category.skills.map((skill) => (
-                        <span
-                          key={skill.name}
-                          className="group inline-flex items-center gap-2 rounded-2xl border border-[var(--glass-border)] bg-[var(--glass-bg)] px-4 py-2 font-body text-xs sm:text-sm font-semibold text-foreground backdrop-blur-md shadow-sm transition-all hover:border-primary/50 hover:bg-[var(--surface-elevated)]"
-                        >
-                          <CheckCircle2
-                            className="h-3.5 w-3.5 transition-transform group-hover:scale-110"
-                            style={{ color: category.accent }}
-                          />
-                          <span>{skill.name}</span>
-                        </span>
-                      ))}
-                    </div>
-                  </div>
+                      {/* Technology Chips */}
+                      <div>
+                        <h4 className="mb-3 font-brand text-xs font-bold uppercase tracking-wider text-foreground/80">
+                          Verified Competencies
+                        </h4>
+                        <div className="flex flex-wrap gap-2.5">
+                          {category.skills.map((skill) => (
+                            <span
+                              key={skill.name}
+                              className="group inline-flex items-center gap-2 rounded-2xl border border-white/10 dark:border-white/10 light:border-slate-200 bg-white/5 dark:bg-white/5 light:bg-slate-50 px-4 py-2 font-body text-xs sm:text-sm font-semibold text-foreground backdrop-blur-md shadow-sm transition-all hover:border-primary/50"
+                            >
+                              <CheckCircle2
+                                className="h-3.5 w-3.5 transition-transform group-hover:scale-110"
+                                style={{ color: category.accent }}
+                              />
+                              <span>{skill.name}</span>
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    </motion.div>
+                  )}
                 </div>
               </div>
             </CardSticky>

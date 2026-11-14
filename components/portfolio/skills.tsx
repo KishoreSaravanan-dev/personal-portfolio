@@ -162,23 +162,24 @@ export function Skills() {
           const Icon = category.icon
 
           // Exact incremental geometry:
-          // Desktop baseTop = 92px (comfortably clears floating navbar), incrementY = 22px
-          // Mobile baseTop = 74px, incrementY = 16px
-          const stickyTopDesktop = 92 + idx * 22
-          const stickyTopMobile = 74 + idx * 16
+          // Desktop baseTop = 96px (comfortably clears floating navbar with 16px buffer), incrementY = 20px
+          // Mobile baseTop = 82px (clears mobile navbar with 14px buffer), incrementY = 14px
+          const stickyTopDesktop = 96 + idx * 20
+          const stickyTopMobile = 82 + idx * 14
 
           return (
             <CardSticky
               key={category.id}
-              index={idx}
-              incrementY={22}
+              index={idx + 1}
+              incrementY={20}
               incrementZ={10}
-              baseTop={92}
+              baseTop={96}
               reduceMotion={Boolean(reduceMotion)}
               style={{
                 top: reduceMotion
                   ? undefined
-                  : `clamp(${stickyTopMobile}px, 9vw, ${stickyTopDesktop}px)`,
+                  : `clamp(${stickyTopMobile}px, 8.5vw, ${stickyTopDesktop}px)`,
+                zIndex: reduceMotion ? undefined : (idx + 1) * 10,
               }}
               className="w-full"
             >

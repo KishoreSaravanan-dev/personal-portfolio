@@ -16,7 +16,7 @@ const Footer = dynamic(() => import('@/components/portfolio/footer').then((mod) 
 export default function Page() {
   return (
     <LoadingProvider>
-      <div id="top" className="relative min-h-screen overflow-x-hidden" style={{ isolation: 'isolate' }}>
+      <div id="top" className="relative min-h-screen" style={{ isolation: 'isolate' }}>
         {/* ── Background Layer: Liquid Sculpture WebGL Canvas (z-0) & Tint Overlay (z-1) ── */}
         <LiquidBackground />
 

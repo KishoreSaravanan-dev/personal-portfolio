@@ -161,8 +161,8 @@ export function Skills() {
         if (!el) continue
         const stickyTarget = baseTop + i * incrementY
         const rect = el.getBoundingClientRect()
-        // If this card has arrived at its sticky resting position (with 10px hysteresis threshold)
-        if (rect.top <= stickyTarget + 10) {
+        // When card i rises to overlap card i - 1 (within 320px of its sticky target), it becomes active and conceals card i - 1 to eliminate text ghosting
+        if (rect.top <= stickyTarget + 320) {
           currentActive = i
         }
       }
@@ -241,16 +241,11 @@ export function Skills() {
               }}
               className="w-full"
             >
-              {/* Solid Non-Ghosting Card Surface with Invariant Layout Dimensions */}
+              {/* Translucent Liquid Glass Card Surface with Invariant Layout Dimensions */}
               <div
                 className={cn(
-                  'relative w-full overflow-hidden rounded-3xl',
-                  'min-h-[380px] sm:min-h-[360px] p-6 sm:p-9',
-                  'border shadow-2xl',
-                  // 100% Opaque surface: completely eliminates underlying text ghosting
-                  'bg-[#0d0f22] dark:bg-[#0c0d1c] light:bg-white',
-                  'border-white/12 dark:border-white/12 light:border-slate-200/90',
-                  'shadow-[0_24px_50px_-12px_rgba(0,0,0,0.92)] dark:shadow-[0_24px_50px_-12px_rgba(0,0,0,0.95)] light:shadow-[0_24px_50px_-12px_rgba(0,0,0,0.08)]'
+                  'skill-glass-card relative w-full overflow-hidden rounded-3xl',
+                  'min-h-[380px] sm:min-h-[360px] p-6 sm:p-9'
                 )}
               >
                 {/* Top ambient highlight line */}
@@ -262,8 +257,17 @@ export function Skills() {
                   style={{ backgroundColor: category.accent }}
                 />
 
-                <div className="relative flex flex-col justify-between gap-6">
-                  {/* Header Strip: Number, Icon, Title, and Technology Count Badge (Always visible on all stacked cards) */}
+                {/* Card Content Container: When stacked behind, content conceals to eliminate ghosting while preserving card edges */}
+                <div
+                  className={cn(
+                    'relative flex flex-col justify-between gap-6 transition-opacity duration-200 ease-out',
+                    isStackedBehind
+                      ? 'opacity-0 invisible pointer-events-none'
+                      : 'opacity-100 visible pointer-events-auto'
+                  )}
+                  aria-hidden={isStackedBehind}
+                >
+                  {/* Header Strip: Number, Icon, Title, and Technology Count Badge */}
                   <div className="flex flex-col gap-3 border-b border-border/40 pb-5 sm:flex-row sm:items-center sm:justify-between">
                     <div className="flex items-center gap-3.5">
                       {/* Category Number & Icon Pill */}
@@ -306,17 +310,8 @@ export function Skills() {
                     </span>
                   </div>
 
-                  {/* Body Content: DOM elements ALWAYS preserved to eliminate layout shifts and height jumping.
-                      When stacked behind, smooth CSS opacity + visibility transition hides text without reflow. */}
-                  <div
-                    className={cn(
-                      'flex flex-col gap-6 transition-opacity duration-200 ease-out',
-                      isStackedBehind
-                        ? 'opacity-0 invisible pointer-events-none'
-                        : 'opacity-100 visible pointer-events-auto'
-                    )}
-                    aria-hidden={isStackedBehind}
-                  >
+                  {/* Body Content */}
+                  <div className="flex flex-col gap-6">
                     {/* Concise Description */}
                     <p className="font-body text-sm sm:text-base leading-relaxed text-muted-foreground">
                       {category.description}

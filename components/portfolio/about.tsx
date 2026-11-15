@@ -9,7 +9,7 @@ import {
   ChevronDown,
   ChevronUp,
   Quote,
-  Sparkles,
+  Webhook,
   Terminal,
 } from 'lucide-react'
 import { Section } from '@/components/ui/section'
@@ -178,7 +178,7 @@ export function About() {
                   key={item.title}
                   className="flex items-start gap-3 rounded-2xl border border-[var(--glass-border)] bg-[var(--glass-bg-subtle)] p-3.5 backdrop-blur-sm transition-colors hover:border-primary/40 hover:bg-[var(--glass-bg)]"
                 >
-                  <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-secondary" />
+                  <Webhook className="mt-0.5 h-4 w-4 shrink-0 text-secondary" />
                   <div>
                     <h4 className="text-sm font-semibold text-foreground">
                       {item.title}
@@ -204,7 +204,7 @@ export function About() {
                         key={item.title}
                         className="flex items-start gap-3 rounded-2xl border border-[var(--glass-border)] bg-[var(--glass-bg-subtle)] p-3.5 backdrop-blur-sm"
                       >
-                        <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                        <Webhook className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
                         <div>
                           <h4 className="text-sm font-semibold text-foreground">
                             {item.title}

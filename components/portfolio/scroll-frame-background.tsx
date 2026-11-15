@@ -2,17 +2,21 @@
 
 import React, { useEffect, useRef, useState, useCallback } from 'react'
 import { useTheme } from '@/components/portfolio/theme-context'
-import { BACKGROUND_FRAMES, BACKGROUND_FRAMES_COUNT, DEFAULT_FALLBACK_FRAME } from '@/lib/background-frames-manifest'
+import {
+  BACKGROUND_FRAMES,
+  BACKGROUND_FRAMES_COUNT,
+  DEFAULT_FALLBACK_FRAME,
+} from '@/lib/background-frames-manifest'
 
 /**
  * 24-Frame Scroll-Driven Cinematic Background
  *
  * - Observes page vertical scroll progress (0..1)
- * - Maps scroll position deterministically to frames 0..23
- * - Renders onto a single hardware-accelerated canvas with zero DOM churn
- * - Pre-decodes frames progressively to eliminate flicker and blank flashes
+ * - Uses exact 0-23 frame index based on window.scrollY and document.documentElement.scrollHeight
+ * - Pre-loads all 24 frames in parallel with decode support and nearest-frame fallback
+ * - Clears canvas before drawing each frame
+ * - Coordinates redraws via requestAnimationFrame with zero React rerenders on scroll
  * - Gentle, consistent 6px blur with theme-specific contrast overlays
- * - Respects prefers-reduced-motion
  * - Strictly zero rotation, zero scale animation, zero camera movement, zero parallax
  */
 export function ScrollFrameBackground() {
@@ -20,57 +24,95 @@ export function ScrollFrameBackground() {
   const isDark = theme === 'dark'
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
-  const imagesRef = useRef<(HTMLImageElement | null)[]>(new Array(BACKGROUND_FRAMES_COUNT).fill(null))
-  const loadedFlagsRef = useRef<boolean[]>(new Array(BACKGROUND_FRAMES_COUNT).fill(false))
+  const imagesRef = useRef<HTMLImageElement[]>([])
+  const loadedIndicesRef = useRef<Set<number>>(new Set())
   const currentRenderedIndexRef = useRef<number>(-1)
   const targetIndexRef = useRef<number>(0)
-  const isReducedMotionRef = useRef<boolean>(false)
   const rafIdRef = useRef<number>(0)
 
-  // Track initial frame load to avoid layout flash
+  // Track initial frame load to smoothly fade in the canvas
   const [firstFrameLoaded, setFirstFrameLoaded] = useState(false)
 
-  // Paint a specific frame onto canvas using aspect-ratio preserving cover math
-  const paintFrame = useCallback((index: number) => {
-    const canvas = canvasRef.current
-    if (!canvas) return
+  // Resolve the nearest loaded frame index to avoid freezing if a frame is pending
+  const getBestAvailableFrameIndex = useCallback((desiredIndex: number): number => {
+    const loaded = loadedIndicesRef.current
+    if (loaded.has(desiredIndex)) return desiredIndex
+    if (loaded.size === 0) return -1
 
-    const ctx = canvas.getContext('2d', { alpha: false })
-    if (!ctx) return
-
-    const img = imagesRef.current[index]
-    // If the requested frame is not yet decoded, keep the current frame on screen
-    if (!img || !loadedFlagsRef.current[index]) {
-      return
+    let bestIndex = -1
+    let bestDist = 999
+    for (const idx of loaded) {
+      const dist = Math.abs(idx - desiredIndex)
+      if (dist < bestDist) {
+        bestDist = dist
+        bestIndex = idx
+      }
     }
-
-    const cw = canvas.width
-    const ch = canvas.height
-    const nw = img.naturalWidth || 1920
-    const nh = img.naturalHeight || 1080
-
-    const imgRatio = nw / nh
-    const canvasRatio = cw / ch
-
-    let renderW = cw
-    let renderH = ch
-    let offX = 0
-    let offY = 0
-
-    if (canvasRatio > imgRatio) {
-      renderH = cw / imgRatio
-      offY = (ch - renderH) / 2
-    } else {
-      renderW = ch * imgRatio
-      offX = (cw - renderW) / 2
-    }
-
-    // Single drawImage call: perfectly centered, no transforms, no shifts
-    ctx.drawImage(img, offX, offY, renderW, renderH)
-    currentRenderedIndexRef.current = index
+    return bestIndex
   }, [])
 
-  // Resize canvas to match display viewport (with 1.5x cap on devicePixelRatio for mobile GPU efficiency)
+  // Paint a specific frame onto canvas using aspect-ratio preserving cover math
+  const paintFrame = useCallback(
+    (desiredIndex: number) => {
+      const canvas = canvasRef.current
+      if (!canvas) return
+
+      const ctx = canvas.getContext('2d', { alpha: false })
+      if (!ctx) return
+
+      const frameToDraw = getBestAvailableFrameIndex(desiredIndex)
+      if (frameToDraw < 0) return
+
+      const img = imagesRef.current[frameToDraw]
+      if (!img || img.naturalWidth === 0) return
+
+      const cw = canvas.width
+      const ch = canvas.height
+      if (cw === 0 || ch === 0) return
+
+      const nw = img.naturalWidth || 1920
+      const nh = img.naturalHeight || 1080
+
+      const imgRatio = nw / nh
+      const canvasRatio = cw / ch
+
+      let renderW = cw
+      let renderH = ch
+      let offX = 0
+      let offY = 0
+
+      if (canvasRatio > imgRatio) {
+        renderH = cw / imgRatio
+        offY = (ch - renderH) / 2
+      } else {
+        renderW = ch * imgRatio
+        offX = (cw - renderW) / 2
+      }
+
+      // Step 4: Clear canvas before drawing next frame
+      ctx.clearRect(0, 0, cw, ch)
+      // Single drawImage call: centered, aspect cover, no transforms
+      ctx.drawImage(img, offX, offY, renderW, renderH)
+      currentRenderedIndexRef.current = frameToDraw
+    },
+    [getBestAvailableFrameIndex]
+  )
+
+  // Schedule a paint tick via requestAnimationFrame
+  const schedulePaint = useCallback(
+    (frameIdx: number) => {
+      if (rafIdRef.current) {
+        cancelAnimationFrame(rafIdRef.current)
+      }
+      rafIdRef.current = requestAnimationFrame(() => {
+        rafIdRef.current = 0
+        paintFrame(frameIdx)
+      })
+    },
+    [paintFrame]
+  )
+
+  // Resize canvas to match display viewport
   const handleResize = useCallback(() => {
     const canvas = canvasRef.current
     if (!canvas) return
@@ -86,110 +128,88 @@ export function ScrollFrameBackground() {
       canvas.width = targetWidth
       canvas.height = targetHeight
 
-      // Re-draw current frame immediately after resize
-      const activeIdx = currentRenderedIndexRef.current >= 0 ? currentRenderedIndexRef.current : 0
-      paintFrame(activeIdx)
+      // Re-draw active frame immediately after resize
+      paintFrame(targetIndexRef.current)
     }
   }, [paintFrame])
 
   // Scroll listener: calculates progress & updates target frame
   const handleScroll = useCallback(() => {
-    if (isReducedMotionRef.current) return
-
-    const maxScroll = document.documentElement.scrollHeight - window.innerHeight
-    const progress = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0
+    // Step 3: Exact 0-23 frame index calculation
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight)
+    const progress = Math.max(0, Math.min(1, window.scrollY / maxScroll))
     const frameIndex = Math.min(BACKGROUND_FRAMES_COUNT - 1, Math.floor(progress * BACKGROUND_FRAMES_COUNT))
 
-    if (targetIndexRef.current !== frameIndex) {
-      targetIndexRef.current = frameIndex
+    targetIndexRef.current = frameIndex
+    schedulePaint(frameIndex)
+  }, [schedulePaint])
 
-      // Cancel any pending RAF tick and schedule next paint
-      if (!rafIdRef.current) {
-        rafIdRef.current = requestAnimationFrame(() => {
-          rafIdRef.current = 0
-          paintFrame(targetIndexRef.current)
-        })
-      }
-    }
-  }, [paintFrame])
-
-  // Initialize images & progressive predecoding
+  // Initialize all 24 frames in parallel
   useEffect(() => {
-    // Check reduced motion preference
-    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
-    isReducedMotionRef.current = mediaQuery.matches
+    let unmounted = false
 
-    const onMotionPreferenceChange = (e: MediaQueryListEvent) => {
-      isReducedMotionRef.current = e.matches
-      if (e.matches) {
-        targetIndexRef.current = 0
-        paintFrame(0)
-      }
-    }
-    mediaQuery.addEventListener('change', onMotionPreferenceChange)
+    // Initialize canvas dimensions
+    handleResize()
 
-    // Step A: Load Frame 0 immediately with highest priority
-    const frame0 = new Image()
-    frame0.src = BACKGROUND_FRAMES[0].src
-    imagesRef.current[0] = frame0
+    // Preload all 24 frames simultaneously
+    BACKGROUND_FRAMES.forEach((frameMeta, i) => {
+      const img = new Image()
+      img.src = frameMeta.src
+      imagesRef.current[i] = img
 
-    const decodeFrame0 = async () => {
-      try {
-        if ('decode' in frame0) {
-          await frame0.decode()
+      const onImageReady = () => {
+        if (unmounted) return
+        loadedIndicesRef.current.add(i)
+
+        if (i === 0) {
+          setFirstFrameLoaded(true)
         }
-      } catch {
-        // Fallback to onload if decode fails
+
+        // If newly loaded frame is target or closer to target, redraw
+        const target = targetIndexRef.current
+        const current = currentRenderedIndexRef.current
+        const currentDist = current >= 0 ? Math.abs(current - target) : 999
+        const newDist = Math.abs(i - target)
+
+        if (newDist < currentDist || current === -1) {
+          paintFrame(target)
+        }
       }
-      loadedFlagsRef.current[0] = true
-      setFirstFrameLoaded(true)
-      handleResize()
-      paintFrame(0)
 
-      // Step B: Progressively pre-decode remaining 23 frames in batches of 4
-      const loadRemaining = async () => {
-        for (let i = 1; i < BACKGROUND_FRAMES_COUNT; i++) {
-          const img = new Image()
-          img.src = BACKGROUND_FRAMES[i].src
-          imagesRef.current[i] = img
-
-          try {
-            if ('decode' in img) {
-              await img.decode()
+      if (typeof img.decode === 'function') {
+        img
+          .decode()
+          .then(onImageReady)
+          .catch(() => {
+            if (img.complete && img.naturalWidth > 0) {
+              onImageReady()
+            } else {
+              img.onload = onImageReady
             }
-          } catch {
-            // Keep going if decoding fails on low memory
-          }
-          loadedFlagsRef.current[i] = true
-
-          // If user scrolled to this frame while it was decoding, render it now
-          if (targetIndexRef.current === i) {
-            paintFrame(i)
-          }
-
-          // Small yield to main thread every 4 images
-          if (i % 4 === 0) {
-            await new Promise((r) => setTimeout(r, 16))
-          }
-        }
+          })
+      } else {
+        img.onload = onImageReady
       }
+    })
 
-      loadRemaining()
-    }
-
-    decodeFrame0()
-
-    // Add passive window listeners
+    // Listen to scroll and resize
     window.addEventListener('resize', handleResize, { passive: true })
     window.addEventListener('scroll', handleScroll, { passive: true })
 
-    // Run initial scroll check to sync on reload or deep-link navigation
+    // Observer to recalculate scroll bounds when page height expands
+    const resizeObserver = new ResizeObserver(() => {
+      handleScroll()
+    })
+    resizeObserver.observe(document.documentElement)
+
+    // Initial sync
     handleScroll()
 
     return () => {
-      mediaQuery.removeEventListener('change', onMotionPreferenceChange)
+      unmounted = true
       window.removeEventListener('resize', handleResize)
       window.removeEventListener('scroll', handleScroll)
+      resizeObserver.disconnect()
       if (rafIdRef.current) {
         cancelAnimationFrame(rafIdRef.current)
       }
@@ -240,4 +260,3 @@ export function ScrollFrameBackground() {
     </div>
   )
 }
-

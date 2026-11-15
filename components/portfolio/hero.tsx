@@ -52,18 +52,6 @@ export function Hero() {
       className="relative mx-auto w-[min(92%,76rem)] pt-32 pb-16 sm:pt-40 lg:pt-44"
       aria-label="Hero Introduction"
     >
-      {/* Decorative subtle hero background overlay */}
-      <div className="pointer-events-none absolute -top-16 left-1/2 -z-10 h-[520px] w-full max-w-5xl -translate-x-1/2 overflow-hidden opacity-20 blur-2xl">
-        <Image
-          src="/portfolio/backgrounds/creative-tech-hero.webp"
-          alt=""
-          fill
-          priority
-          sizes="(max-width: 1024px) 100vw, 1024px"
-          className="object-cover object-center"
-        />
-      </div>
-
       <div className="grid items-center gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:gap-10">
         {/* Left: Headline, Value Prop & Recruiter Highlights */}
         <div className="flex flex-col items-center text-center lg:items-start lg:text-left">

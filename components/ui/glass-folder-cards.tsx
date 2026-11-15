@@ -909,7 +909,7 @@ const GF_CSS = `
   --gf-ease: cubic-bezier(.2, .8, .2, 1);
   --gf-spring: cubic-bezier(.34, 1.36, .5, 1);
   --gf-hinge: 0deg;
-  --gf-lift: 42px;
+  --gf-lift: -14px;
   --gf-spread: 0px;
   --gf-fan: 0deg;
   --gf-stack: 15px;

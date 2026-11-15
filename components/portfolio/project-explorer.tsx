@@ -14,8 +14,10 @@ export function ProjectExplorer({ onSelectCaseStudy }: ProjectExplorerProps) {
   const [openFolderId, setOpenFolderId] = useState<string | null>(null)
   const { theme } = useTheme()
 
-  // Dynamic theme invariance: all 3 folders dark in dark mode, all 3 folders light in light mode
-  const folderTone: 'light' | 'dark' = theme === 'dark' ? 'dark' : 'light'
+  // Authentic 21st.dev Glassmorphism Folder Cards (Image 1 reference):
+  // Signature bright frosted milk glass tone with soft blur, visible liquid artwork,
+  // and peeking document/preview cards on both dark and light backdrops.
+  const folderTone = 'light'
 
   // Map project ID to ProjectItem
   const projectMap = new Map<string, ProjectItem>()
@@ -85,13 +87,14 @@ export function ProjectExplorer({ onSelectCaseStudy }: ProjectExplorerProps) {
           <GlassFolder
             label="Full Stack"
             tone={folderTone}
-            art="none"
+            art="dusk"
+            seed={7}
             action="none"
             labelPlacement="top-left"
             appear={false}
             files={[
-              { name: 'VibeWork', meta: 'React · Live Canvas', art: 'dusk' },
               { name: "Agni's Capsule", meta: 'Next.js · Ledger', art: 'ember' },
+              { name: 'VibeWork', meta: 'React · Live Canvas', art: 'verdant' },
               { name: 'Database Schema.sql', meta: '12 SQL Tables' },
               { name: 'Security Audit.pdf', meta: 'PDF · 320 KB' },
             ]}
@@ -119,9 +122,9 @@ export function ProjectExplorer({ onSelectCaseStudy }: ProjectExplorerProps) {
             labelPlacement="top-right"
             appear={false}
             files={[
-              { name: 'Local Resume Checker', meta: '64 ATS Rules', art: 'verdant' },
-              { name: 'Parser Benchmarks', meta: 'TXT · 4 KB' },
               { name: 'Core Engine v2', meta: 'WASM · 18 MB', art: 'aurora' },
+              { name: 'Local Resume Checker', meta: '64 ATS Rules', art: 'verdant' },
+              { name: 'Parser Benchmarks.pdf', meta: 'PDF · 4 KB' },
             ]}
             open={openFolderId === 'devtools'}
             onOpenChange={(next) => setOpenFolderId(next ? 'devtools' : null)}

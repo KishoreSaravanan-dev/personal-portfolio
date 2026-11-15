@@ -12,12 +12,13 @@ import {
  * 24-Frame Scroll-Driven Cinematic Background
  *
  * - Observes page vertical scroll progress (0..1)
- * - Uses exact 0-23 frame index based on window.scrollY and document.documentElement.scrollHeight
- * - Pre-loads all 24 frames in parallel with decode support and nearest-frame fallback
- * - Clears canvas before drawing each frame
- * - Coordinates redraws via requestAnimationFrame with zero React rerenders on scroll
- * - Gentle, consistent 6px blur with theme-specific contrast overlays
- * - Strictly zero rotation, zero scale animation, zero camera movement, zero parallax
+ * - Advances cleanly through all 24 frames according to real page scroll
+ * - Pre-loads all 24 frames in parallel with fallback to nearest loaded frame
+ * - Coordinates redraws via requestAnimationFrame with zero layout thrashing
+ * - Dev indicator displays: BG 01/24 · Scroll 0% -> BG 13/24 · Scroll 50% -> BG 24/24 · Scroll 100%
+ * - Theme-tuned opacities:
+ *     Dark:  Image 0.75, Tint 0.22, Blur 6px
+ *     Light: Image 0.55, Tint 0.14, Blur 6px
  */
 export function ScrollFrameBackground() {
   const { theme } = useTheme()
@@ -32,8 +33,10 @@ export function ScrollFrameBackground() {
 
   // Track initial frame load to smoothly fade in the canvas
   const [firstFrameLoaded, setFirstFrameLoaded] = useState(false)
+  // Dev mode indicator state (BG 01/24 · Scroll 0%)
+  const [debugInfo, setDebugInfo] = useState({ frame: 1, percent: 0 })
 
-  // Resolve the nearest loaded frame index to avoid freezing if a frame is pending
+  // Resolve the nearest loaded frame index to avoid blank frames
   const getBestAvailableFrameIndex = useCallback((desiredIndex: number): number => {
     const loaded = loadedIndicesRef.current
     if (loaded.has(desiredIndex)) return desiredIndex
@@ -64,7 +67,7 @@ export function ScrollFrameBackground() {
       if (frameToDraw < 0) return
 
       const img = imagesRef.current[frameToDraw]
-      if (!img || img.naturalWidth === 0) return
+      if (!img || !img.complete || img.naturalWidth === 0) return
 
       const cw = canvas.width
       const ch = canvas.height
@@ -89,16 +92,13 @@ export function ScrollFrameBackground() {
         offX = (cw - renderW) / 2
       }
 
-      // Step 4: Clear canvas before drawing next frame
-      ctx.clearRect(0, 0, cw, ch)
-      // Single drawImage call: centered, aspect cover, no transforms
       ctx.drawImage(img, offX, offY, renderW, renderH)
       currentRenderedIndexRef.current = frameToDraw
     },
     [getBestAvailableFrameIndex]
   )
 
-  // Schedule a paint tick via requestAnimationFrame
+  // Schedule paint via requestAnimationFrame
   const schedulePaint = useCallback(
     (frameIdx: number) => {
       if (rafIdRef.current) {
@@ -127,37 +127,36 @@ export function ScrollFrameBackground() {
     if (canvas.width !== targetWidth || canvas.height !== targetHeight) {
       canvas.width = targetWidth
       canvas.height = targetHeight
-
-      // Re-draw active frame immediately after resize
       paintFrame(targetIndexRef.current)
     }
   }, [paintFrame])
 
-  // Scroll listener: calculates progress & updates target frame
+  // Scroll listener: exact 0-23 frame progression
   const handleScroll = useCallback(() => {
-    // Step 3: Exact 0-23 frame index calculation
-    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight)
-    const progress = Math.max(0, Math.min(1, window.scrollY / maxScroll))
+    const root = document.documentElement
+    const maxScroll = Math.max(0, root.scrollHeight - window.innerHeight)
+    const progress = maxScroll === 0 ? 0 : Math.max(0, Math.min(1, window.scrollY / maxScroll))
     const frameIndex = Math.min(BACKGROUND_FRAMES_COUNT - 1, Math.floor(progress * BACKGROUND_FRAMES_COUNT))
 
     targetIndexRef.current = frameIndex
     schedulePaint(frameIndex)
+
+    const pct = Math.round(progress * 100)
+    setDebugInfo((prev) => {
+      if (prev.frame === frameIndex + 1 && prev.percent === pct) return prev
+      return { frame: frameIndex + 1, percent: pct }
+    })
   }, [schedulePaint])
 
-  // Initialize all 24 frames in parallel
+  // Initialize and preload all 24 frames
   useEffect(() => {
     let unmounted = false
 
-    // Initialize canvas dimensions
     handleResize()
 
-    // Preload all 24 frames simultaneously
     BACKGROUND_FRAMES.forEach((frameMeta, i) => {
       const img = new Image()
-      img.src = frameMeta.src
-      imagesRef.current[i] = img
-
-      const onImageReady = () => {
+      img.onload = () => {
         if (unmounted) return
         loadedIndicesRef.current.add(i)
 
@@ -165,30 +164,21 @@ export function ScrollFrameBackground() {
           setFirstFrameLoaded(true)
         }
 
-        // If newly loaded frame is target or closer to target, redraw
-        const target = targetIndexRef.current
-        const current = currentRenderedIndexRef.current
-        const currentDist = current >= 0 ? Math.abs(current - target) : 999
-        const newDist = Math.abs(i - target)
-
-        if (newDist < currentDist || current === -1) {
-          paintFrame(target)
+        // Redraw if this is the target or if nothing has rendered yet
+        if (targetIndexRef.current === i || currentRenderedIndexRef.current === -1) {
+          paintFrame(targetIndexRef.current)
         }
       }
+      img.onerror = () => {
+        console.warn(`[ScrollFrameBackground] Failed to load frame ${i}: ${frameMeta.src}`)
+      }
+      img.src = frameMeta.src
+      imagesRef.current[i] = img
 
-      if (typeof img.decode === 'function') {
-        img
-          .decode()
-          .then(onImageReady)
-          .catch(() => {
-            if (img.complete && img.naturalWidth > 0) {
-              onImageReady()
-            } else {
-              img.onload = onImageReady
-            }
-          })
-      } else {
-        img.onload = onImageReady
+      // Handle already-cached images
+      if (img.complete && img.naturalWidth > 0) {
+        loadedIndicesRef.current.add(i)
+        if (i === 0) setFirstFrameLoaded(true)
       }
     })
 
@@ -196,17 +186,20 @@ export function ScrollFrameBackground() {
     window.addEventListener('resize', handleResize, { passive: true })
     window.addEventListener('scroll', handleScroll, { passive: true })
 
-    // Observer to recalculate scroll bounds when page height expands
     const resizeObserver = new ResizeObserver(() => {
       handleScroll()
     })
     resizeObserver.observe(document.documentElement)
 
-    // Initial sync
+    // Initial triggers
     handleScroll()
+    const t1 = setTimeout(handleScroll, 150)
+    const t2 = setTimeout(handleScroll, 500)
 
     return () => {
       unmounted = true
+      clearTimeout(t1)
+      clearTimeout(t2)
       window.removeEventListener('resize', handleResize)
       window.removeEventListener('scroll', handleScroll)
       resizeObserver.disconnect()
@@ -226,7 +219,7 @@ export function ScrollFrameBackground() {
       <canvas
         ref={canvasRef}
         className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${
-          firstFrameLoaded ? (isDark ? 'opacity-55' : 'opacity-40') : 'opacity-0'
+          firstFrameLoaded ? (isDark ? 'opacity-75' : 'opacity-55') : 'opacity-0'
         }`}
         style={{
           filter: 'blur(6px)',
@@ -243,20 +236,31 @@ export function ScrollFrameBackground() {
             backgroundImage: `url(${DEFAULT_FALLBACK_FRAME})`,
             filter: 'blur(6px)',
             transform: 'scale(1.04)',
-            opacity: isDark ? 0.35 : 0.25,
+            opacity: isDark ? 0.65 : 0.45,
           }}
         />
       )}
 
-      {/* ── 2. Background Tint & Contrast Overlay (Consistent across all frames) ── */}
+      {/* ── 2. Subtle Background Tint Overlay (Calibrated per Task 5) ── */}
       <div
         className="pointer-events-none absolute inset-0 z-[1] transition-colors duration-500"
         style={{
           background: isDark
-            ? 'radial-gradient(circle at 50% 36%, rgba(8, 8, 17, 0.25) 0%, rgba(8, 8, 17, 0.65) 68%, #080811 100%)'
-            : 'radial-gradient(circle at 50% 36%, rgba(247, 247, 241, 0.35) 0%, rgba(247, 247, 241, 0.75) 68%, #F7F7F1 100%)',
+            ? 'radial-gradient(circle at 50% 36%, rgba(8, 8, 17, 0.15) 0%, rgba(8, 8, 17, 0.28) 100%)'
+            : 'radial-gradient(circle at 50% 36%, rgba(247, 247, 241, 0.10) 0%, rgba(247, 247, 241, 0.18) 100%)',
         }}
       />
+
+      {/* ── 3. Temporary Development Scroll Indicator (Task 4 D) ── */}
+      <div
+        className="pointer-events-none fixed bottom-4 left-4 z-50 flex items-center gap-2 rounded-full border border-primary/30 bg-[#111122]/90 px-3.5 py-1.5 font-mono text-xs font-semibold text-primary shadow-xl backdrop-blur-md"
+        aria-hidden="true"
+      >
+        <span className="inline-block h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+        <span>
+          BG {String(debugInfo.frame).padStart(2, '0')}/24 · Scroll {debugInfo.percent}%
+        </span>
+      </div>
     </div>
   )
 }

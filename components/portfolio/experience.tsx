@@ -2,7 +2,7 @@
 
 import { useRef } from 'react'
 import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion'
-import { MapPin, CalendarDays, TrendingUp, CheckCircle2, Briefcase, Sparkles } from 'lucide-react'
+import { MapPin, CalendarDays, TrendingUp, CheckCircle2, Briefcase, Webhook } from 'lucide-react'
 import { Section } from '@/components/ui/section'
 import { SectionHeader } from '@/components/ui/section-header'
 import { portfolio } from '@/lib/portfolio-data'
@@ -74,7 +74,7 @@ export function Experience() {
                 <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--glass-border)] pb-4">
                   <div className="flex items-center gap-3">
                     <div className="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-xl border border-[var(--glass-border)] bg-[var(--glass-bg-subtle)] text-primary shadow-inner">
-                      {job.current ? <Sparkles className="h-5 w-5 text-secondary" /> : <Briefcase className="h-5 w-5 text-primary" />}
+                      {job.current ? <Webhook className="h-5 w-5 text-secondary" /> : <Briefcase className="h-5 w-5 text-primary" />}
                     </div>
                     <div>
                       <div className="flex items-center gap-2">

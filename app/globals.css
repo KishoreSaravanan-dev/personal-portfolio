@@ -131,6 +131,13 @@
   --glass-shadow: rgba(0, 0, 0, 0.45);
   --glass-refract: rgba(167, 139, 250, 0.15);
   --nav-bg: rgba(12, 13, 24, 0.78);
+
+  /* 21st.dev Glassmorphism Folder Theme Tokens (Dark) */
+  --folder-front: rgba(23, 21, 39, 0.90);
+  --folder-back: rgba(39, 34, 62, 0.92);
+  --folder-border: rgba(167, 139, 250, 0.28);
+  --folder-text: #F8FAFC;
+  --folder-muted: #B9B4CE;
 }
 
 /* ── Light Palette ── */
@@ -167,6 +174,13 @@
   --glass-shadow: rgba(23, 73, 54, 0.12);
   --glass-refract: rgba(46, 158, 140, 0.15);
   --nav-bg: rgba(247, 247, 241, 0.82);
+
+  /* 21st.dev Glassmorphism Folder Theme Tokens (Light) */
+  --folder-front: rgba(255, 255, 255, 0.85);
+  --folder-back: rgba(219, 235, 224, 0.90);
+  --folder-border: rgba(23, 73, 54, 0.20);
+  --folder-text: #173B30;
+  --folder-muted: #547267;
 }
 
 @layer base {

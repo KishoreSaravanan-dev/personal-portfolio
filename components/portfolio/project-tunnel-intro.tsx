@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useCallback } from 'react'
 import Image from 'next/image'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
-import { Sparkles, X } from 'lucide-react'
+import { Webhook, X } from 'lucide-react'
 import { useLoading } from './loading-context'
 
 interface IntroProject {
@@ -270,7 +270,7 @@ export function ProjectTunnelIntro() {
                 Full Stack Developer · AI Engineer
               </p>
               <div className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[11px] text-muted-foreground backdrop-blur-sm">
-                <Sparkles className="h-3 w-3 text-secondary" />
+                <Webhook className="h-3 w-3 text-secondary" />
                 <span>Featured Systems &amp; Platforms</span>
               </div>
             </motion.div>

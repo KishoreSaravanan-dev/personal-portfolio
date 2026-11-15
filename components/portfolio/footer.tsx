@@ -74,13 +74,9 @@ export function Footer() {
               className="group flex items-center gap-2.5 font-display text-lg font-bold tracking-tight text-foreground transition-colors hover:text-primary focus-visible:ring-2 focus-visible:ring-primary rounded-full outline-none"
             >
               <div className="flex h-8 w-8 items-center justify-center overflow-hidden rounded-full border border-primary/30 bg-primary/10 shadow-[0_0_15px_rgba(167,139,250,0.3)] transition-transform duration-300 group-hover:scale-110">
-                <Image
-                  src="/portfolio/brand/ks-mark.svg"
-                  alt="KS"
-                  width={18}
-                  height={18}
-                  className="h-4 w-4 object-contain"
-                />
+                <span className="font-brand text-xs font-black tracking-tight text-primary select-none flex items-center justify-center leading-none">
+                  SK
+                </span>
               </div>
               <span className="font-brand font-black tracking-wider uppercase text-base sm:text-lg">
                 KISHORE<span className="text-secondary">.DEV</span>

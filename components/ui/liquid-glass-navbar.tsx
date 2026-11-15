@@ -367,13 +367,9 @@ export function LiquidNavbar({
             aria-label="Kishore S Homepage"
           >
             <div className="relative flex h-8 w-8 items-center justify-center overflow-hidden rounded-full border border-primary/30 bg-primary/10 shadow-[0_0_15px_rgba(167,139,250,0.3)] transition-transform duration-300 group-hover:scale-110">
-              <Image
-                src="/portfolio/brand/ks-mark.svg"
-                alt="KS Monogram"
-                width={20}
-                height={20}
-                className="h-5 w-5 object-contain"
-              />
+              <span className="font-brand text-xs font-black tracking-tight text-primary select-none flex items-center justify-center leading-none">
+                SK
+              </span>
             </div>
             <span className="font-brand font-black tracking-wider uppercase text-sm sm:text-base">
               KISHORE<span className="text-secondary">.DEV</span>

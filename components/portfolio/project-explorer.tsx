@@ -14,10 +14,8 @@ export function ProjectExplorer({ onSelectCaseStudy }: ProjectExplorerProps) {
   const [openFolderId, setOpenFolderId] = useState<string | null>(null)
   const { theme } = useTheme()
 
-  // Authentic 21st.dev Glassmorphism Folder Cards (Image 1 reference):
-  // Signature bright frosted milk glass tone with soft blur, visible liquid artwork,
-  // and peeking document/preview cards on both dark and light backdrops.
-  const folderTone = 'light'
+  // Theme-responsive: dark navy/charcoal folders in dark mode, soft white/ivory glass in light mode
+  const folderTone: 'light' | 'dark' = theme === 'dark' ? 'dark' : 'light'
 
   // Map project ID to ProjectItem
   const projectMap = new Map<string, ProjectItem>()

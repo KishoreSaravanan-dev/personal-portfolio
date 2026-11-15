@@ -24,7 +24,7 @@ import {
   BrainCircuit,
   Wrench,
   CheckCircle2,
-  Sparkles,
+  Webhook,
 } from 'lucide-react'
 import { Section } from '@/components/ui/section'
 import { SectionHeader } from '@/components/ui/section-header'
@@ -305,7 +305,7 @@ export function Skills() {
                         border: `1px solid ${category.accent}35`,
                       }}
                     >
-                      <Sparkles className="h-3 w-3" />
+                      <Webhook className="h-3 w-3" />
                       <span>{category.skills.length} Technologies</span>
                     </span>
                   </div>

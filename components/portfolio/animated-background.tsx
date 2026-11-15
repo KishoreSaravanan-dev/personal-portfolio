@@ -110,7 +110,7 @@ export function AnimatedBackground() {
       />
 
       {/* vignette */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_55%,var(--background)_100%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_65%,var(--background)_100%)] opacity-25" />
     </div>
   )
 }

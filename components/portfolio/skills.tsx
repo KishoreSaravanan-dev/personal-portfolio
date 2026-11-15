@@ -15,7 +15,7 @@
  * - No nested backdrop blur in skill chips for 60/120fps hardware acceleration
  */
 
-import React, { useState, useEffect, useRef } from 'react'
+import React from 'react'
 import { useReducedMotion } from 'framer-motion'
 import {
   Code2,
@@ -141,52 +141,6 @@ const SKILL_CATEGORIES: SkillCategory[] = [
 
 export function Skills() {
   const reduceMotion = useReducedMotion()
-  const [activeCardIndex, setActiveCardIndex] = useState(0)
-  const cardRefs = useRef<(HTMLDivElement | null)[]>([])
-
-  // RAF-throttled scroll tracking: stable, high-performance, and reflow-free
-  useEffect(() => {
-    if (reduceMotion) return
-
-    let rafId: number | null = null
-
-    const updateActiveCard = () => {
-      const isMobile = window.innerWidth < 640
-      const baseTop = isMobile ? 82 : 96
-      const incrementY = isMobile ? 14 : 20
-      let currentActive = 0
-
-      for (let i = 0; i < cardRefs.current.length; i++) {
-        const el = cardRefs.current[i]
-        if (!el) continue
-        const stickyTarget = baseTop + i * incrementY
-        const rect = el.getBoundingClientRect()
-        // When card i rises to overlap card i - 1 (within 320px of its sticky target), it becomes active and conceals card i - 1 to eliminate text ghosting
-        if (rect.top <= stickyTarget + 320) {
-          currentActive = i
-        }
-      }
-
-      setActiveCardIndex((prev) => (prev !== currentActive ? currentActive : prev))
-      rafId = null
-    }
-
-    const onScroll = () => {
-      if (rafId === null) {
-        rafId = requestAnimationFrame(updateActiveCard)
-      }
-    }
-
-    window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onScroll, { passive: true })
-    updateActiveCard()
-
-    return () => {
-      window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', onScroll)
-      if (rafId !== null) cancelAnimationFrame(rafId)
-    }
-  }, [reduceMotion])
 
   return (
     <Section id="skills" className="relative py-20" aria-label="Skills and Technical Stack">
@@ -214,7 +168,6 @@ export function Skills() {
       <ContainerScroll className="relative z-10 mx-auto max-w-4xl space-y-12 pb-16 sm:space-y-16 sm:pb-24">
         {SKILL_CATEGORIES.map((category, idx) => {
           const Icon = category.icon
-          const isStackedBehind = !reduceMotion && idx < activeCardIndex
 
           // Exact incremental geometry:
           // Desktop baseTop = 96px (clears floating navbar with buffer), incrementY = 20px
@@ -225,9 +178,6 @@ export function Skills() {
           return (
             <CardSticky
               key={category.id}
-              ref={(el) => {
-                cardRefs.current[idx] = el
-              }}
               index={idx + 1}
               incrementY={20}
               incrementZ={10}
@@ -244,10 +194,20 @@ export function Skills() {
               {/* Translucent Liquid Glass Card Surface with Invariant Layout Dimensions */}
               <div
                 className={cn(
-                  'skill-glass-card relative w-full overflow-hidden rounded-3xl',
+                  'skill-glass-card relative w-full overflow-hidden rounded-3xl shadow-2xl',
                   'min-h-[380px] sm:min-h-[360px] p-6 sm:p-9'
                 )}
               >
+                {/* Subtle Ambient Reflections (Cyan & Purple Highlights matching Footer) */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -left-20 -top-20 h-64 w-64 rounded-full bg-primary/10 blur-3xl transition-opacity duration-500"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -right-20 -bottom-20 h-64 w-64 rounded-full bg-secondary/10 blur-3xl transition-opacity duration-500"
+                />
+
                 {/* Top ambient highlight line */}
                 <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
 
@@ -257,16 +217,8 @@ export function Skills() {
                   style={{ backgroundColor: category.accent }}
                 />
 
-                {/* Card Content Container: When stacked behind, content conceals to eliminate ghosting while preserving card edges */}
-                <div
-                  className={cn(
-                    'relative flex flex-col justify-between gap-6 transition-opacity duration-200 ease-out',
-                    isStackedBehind
-                      ? 'opacity-0 invisible pointer-events-none'
-                      : 'opacity-100 visible pointer-events-auto'
-                  )}
-                  aria-hidden={isStackedBehind}
-                >
+                {/* Card Content Container: All texts remain permanently visible without hiding */}
+                <div className="relative flex flex-col justify-between gap-6 opacity-100 visible pointer-events-auto">
                   {/* Header Strip: Number, Icon, Title, and Technology Count Badge */}
                   <div className="flex flex-col gap-3 border-b border-border/40 pb-5 sm:flex-row sm:items-center sm:justify-between">
                     <div className="flex items-center gap-3.5">

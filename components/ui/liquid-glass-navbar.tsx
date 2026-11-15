@@ -372,7 +372,7 @@ export function LiquidNavbar({
               </span>
             </div>
             <span className="font-brand font-black tracking-wider uppercase text-sm sm:text-base">
-              KISHORE<span className="text-secondary">.DEV</span>
+
             </span>
           </a>
 
@@ -396,11 +396,10 @@ export function LiquidNavbar({
                   onClick={(e) => handleItemClick(e, item, idx)}
                   onMouseEnter={() => setHoveredIdx(idx)}
                   onMouseLeave={() => setHoveredIdx(null)}
-                  className={`relative flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-body text-xs font-semibold tracking-wide transition-colors focus-visible:ring-2 focus-visible:ring-primary outline-none sm:text-sm ${
-                    isActive
-                      ? 'text-foreground font-bold'
-                      : 'text-muted-foreground hover:text-foreground'
-                  }`}
+                  className={`relative flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-body text-xs font-semibold tracking-wide transition-colors focus-visible:ring-2 focus-visible:ring-primary outline-none sm:text-sm ${isActive
+                    ? 'text-foreground font-bold'
+                    : 'text-muted-foreground hover:text-foreground'
+                    }`}
                 >
                   {/* CSS Fallback Liquid Pill Animation */}
                   {isActive && (
@@ -417,19 +416,18 @@ export function LiquidNavbar({
 
                   {/* Micro-animated Nimbus Icon */}
                   <span
-                    className={`transition-transform duration-300 ${
-                      item.fx === 'glow' && isActive
-                        ? 'text-primary drop-shadow-[0_0_8px_rgba(167,139,250,0.8)]'
-                        : item.fx === 'wave' && (isActive || hoveredIdx === idx)
+                    className={`transition-transform duration-300 ${item.fx === 'glow' && isActive
+                      ? 'text-primary drop-shadow-[0_0_8px_rgba(167,139,250,0.8)]'
+                      : item.fx === 'wave' && (isActive || hoveredIdx === idx)
                         ? 'text-secondary -rotate-12 scale-110'
                         : item.fx === 'spin' && (isActive || hoveredIdx === idx)
-                        ? 'text-cyan-400 rotate-180 duration-500'
-                        : item.fx === 'drop' && (isActive || hoveredIdx === idx)
-                        ? 'text-violet-400 translate-y-[-2px]'
-                        : isActive
-                        ? 'text-secondary'
-                        : 'text-muted-foreground'
-                    }`}
+                          ? 'text-cyan-400 rotate-180 duration-500'
+                          : item.fx === 'drop' && (isActive || hoveredIdx === idx)
+                            ? 'text-violet-400 translate-y-[-2px]'
+                            : isActive
+                              ? 'text-secondary'
+                              : 'text-muted-foreground'
+                      }`}
                   >
                     <IconComponent className="h-3.5 w-3.5" />
                   </span>
@@ -531,17 +529,15 @@ export function LiquidNavbar({
                     initial={{ opacity: 0, x: -12 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: 0.04 * i }}
-                    className={`flex items-center justify-between rounded-2xl px-4 py-3 text-sm font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-primary outline-none ${
-                      isActive
-                        ? 'border border-primary/30 bg-primary/15 text-foreground'
-                        : 'text-muted-foreground hover:bg-white/5 hover:text-foreground'
-                    }`}
+                    className={`flex items-center justify-between rounded-2xl px-4 py-3 text-sm font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-primary outline-none ${isActive
+                      ? 'border border-primary/30 bg-primary/15 text-foreground'
+                      : 'text-muted-foreground hover:bg-white/5 hover:text-foreground'
+                      }`}
                   >
                     <div className="flex items-center gap-3">
                       <IconComponent
-                        className={`h-4 w-4 ${
-                          isActive ? 'text-secondary' : 'text-muted-foreground'
-                        }`}
+                        className={`h-4 w-4 ${isActive ? 'text-secondary' : 'text-muted-foreground'
+                          }`}
                       />
                       <span>{item.label}</span>
                     </div>

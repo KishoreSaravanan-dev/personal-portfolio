@@ -56,10 +56,12 @@ export function About() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-40px' }}
           transition={{ duration: 0.5 }}
-          className="relative col-span-12 flex flex-col justify-between overflow-hidden rounded-3xl liquid-glass-card p-7 sm:p-9 shadow-xl md:col-span-7"
+          className="relative col-span-12 flex flex-col justify-between overflow-hidden rounded-3xl liquid-glass-card p-7 sm:p-9 shadow-2xl md:col-span-7"
         >
+          {/* Subtle Ambient Reflections (Cyan & Purple Highlights matching Footer) */}
+          <div aria-hidden="true" className="pointer-events-none absolute -left-20 -top-20 h-56 w-56 rounded-full bg-primary/10 blur-3xl transition-opacity duration-500" />
+          <div aria-hidden="true" className="pointer-events-none absolute -right-20 -bottom-20 h-56 w-56 rounded-full bg-secondary/10 blur-3xl transition-opacity duration-500" />
           <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
-          <div className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-primary/10 blur-3xl" />
 
           <div>
             <div className="flex items-center gap-2 font-brand text-xs font-bold uppercase tracking-wider text-primary">
@@ -108,10 +110,12 @@ export function About() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-40px' }}
           transition={{ duration: 0.5, delay: 0.1 }}
-          className="relative col-span-12 flex flex-col justify-between overflow-hidden rounded-3xl liquid-glass-card p-7 sm:p-9 shadow-xl md:col-span-5"
+          className="relative col-span-12 flex flex-col justify-between overflow-hidden rounded-3xl liquid-glass-card p-7 sm:p-9 shadow-2xl md:col-span-5"
         >
+          {/* Subtle Ambient Reflections (Cyan & Purple Highlights matching Footer) */}
+          <div aria-hidden="true" className="pointer-events-none absolute -left-20 -top-20 h-56 w-56 rounded-full bg-primary/10 blur-3xl transition-opacity duration-500" />
+          <div aria-hidden="true" className="pointer-events-none absolute -right-20 -bottom-20 h-56 w-56 rounded-full bg-secondary/10 blur-3xl transition-opacity duration-500" />
           <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
-          <div className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-secondary/10 blur-3xl" />
 
           <div>
             <div className="flex items-center gap-2 font-brand text-xs font-bold uppercase tracking-wider text-secondary">
@@ -152,8 +156,11 @@ export function About() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-40px' }}
           transition={{ duration: 0.5, delay: 0.15 }}
-          className="relative col-span-12 flex flex-col justify-between overflow-hidden rounded-3xl liquid-glass-card p-7 sm:p-9 shadow-xl md:col-span-7"
+          className="relative col-span-12 flex flex-col justify-between overflow-hidden rounded-3xl liquid-glass-card p-7 sm:p-9 shadow-2xl md:col-span-7"
         >
+          {/* Subtle Ambient Reflections (Cyan & Purple Highlights matching Footer) */}
+          <div aria-hidden="true" className="pointer-events-none absolute -left-20 -top-20 h-56 w-56 rounded-full bg-primary/10 blur-3xl transition-opacity duration-500" />
+          <div aria-hidden="true" className="pointer-events-none absolute -right-20 -bottom-20 h-56 w-56 rounded-full bg-secondary/10 blur-3xl transition-opacity duration-500" />
           <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
 
           <div>
@@ -239,10 +246,12 @@ export function About() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-40px' }}
           transition={{ duration: 0.5, delay: 0.2 }}
-          className="relative col-span-12 flex flex-col justify-between overflow-hidden rounded-3xl liquid-glass-card p-7 sm:p-9 shadow-xl md:col-span-5"
+          className="relative col-span-12 flex flex-col justify-between overflow-hidden rounded-3xl liquid-glass-card p-7 sm:p-9 shadow-2xl md:col-span-5"
         >
+          {/* Subtle Ambient Reflections (Cyan & Purple Highlights matching Footer) */}
+          <div aria-hidden="true" className="pointer-events-none absolute -left-20 -top-20 h-56 w-56 rounded-full bg-primary/10 blur-3xl transition-opacity duration-500" />
+          <div aria-hidden="true" className="pointer-events-none absolute -right-20 -bottom-20 h-56 w-56 rounded-full bg-secondary/10 blur-3xl transition-opacity duration-500" />
           <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
-          <div className="pointer-events-none absolute -bottom-16 -right-16 h-40 w-40 rounded-full bg-primary/10 blur-3xl" />
 
           <div>
             <div className="flex items-center gap-2 font-brand text-xs font-bold uppercase tracking-wider text-primary">

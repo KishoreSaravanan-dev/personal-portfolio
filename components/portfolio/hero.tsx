@@ -75,9 +75,9 @@ export function Hero() {
             animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
             transition={{ duration: 0.6, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
             className="max-w-3xl font-display text-4xl font-extrabold tracking-tight sm:text-6xl lg:text-[4.1rem] leading-[1.08]"
-            aria-label="Hi, I'm Kishore S."
+            aria-label="Hi, I'm Kishore S"
           >
-            Hi, I&apos;m <span className="text-gradient font-brand font-black uppercase tracking-wide">KISHORE S</span>.
+            Hi, I&apos;m <span className="text-gradient font-brand font-black uppercase tracking-wide">KISHORE S</span>
           </motion.h1>
 
           {/* Supporting Statement with Bilderberg Editorial Accent */}
@@ -209,12 +209,12 @@ export function Hero() {
                 className="h-[380px] sm:h-[450px] lg:h-[500px] w-auto object-contain object-bottom drop-shadow-[0_24px_48px_var(--glass-shadow)]"
               />
 
-              {/* Liquid-Glass Badge: Looking forward to work with You */}
+              {/* Liquid-Glass Badge: Looking forward to work with You (Matching Footer Liquid Glass Spec) */}
               <motion.div
                 initial={{ opacity: 0, y: 15 }}
                 animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 15 }}
                 transition={{ duration: 0.5, delay: 0.8 }}
-                className="absolute -bottom-2 -left-2 sm:-left-6 rounded-2xl liquid-glass-surface px-4 py-2.5 shadow-xl sm:px-5 sm:py-3 z-10"
+                className="absolute -bottom-2 -left-2 sm:-left-6 overflow-hidden rounded-2xl border border-[var(--glass-border)] bg-[var(--glass-bg)] px-4 py-2.5 shadow-2xl backdrop-blur-2xl sm:px-5 sm:py-3 z-10"
               >
                 <div className="flex items-center gap-2.5">
                   <span className="relative flex h-2 w-2">

@@ -66,7 +66,17 @@ export function Experience() {
               </div>
 
               {/* Compact Liquid Glass Experience Card */}
-              <div className="group relative overflow-hidden rounded-2xl sm:rounded-3xl liquid-glass-card p-6 sm:p-7 shadow-xl transition-all duration-300">
+              <div className="group relative overflow-hidden rounded-3xl liquid-glass-card p-6 sm:p-8 shadow-2xl transition-all duration-300">
+                {/* Subtle Ambient Reflections (Cyan & Purple Highlights matching Footer) */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -left-20 -top-20 h-56 w-56 rounded-full bg-primary/10 blur-3xl transition-opacity duration-500"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -right-20 -bottom-20 h-56 w-56 rounded-full bg-secondary/10 blur-3xl transition-opacity duration-500"
+                />
+
                 {/* Subtle top light edge */}
                 <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
 

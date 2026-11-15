@@ -108,7 +108,10 @@ export function Contact() {
         {/* Left Column: Direct Info Cards */}
         <div className="flex flex-col space-y-4">
           {/* Email Card */}
-          <div className="group relative overflow-hidden rounded-3xl liquid-glass-card p-6 shadow-xl transition-all">
+          <div className="group relative overflow-hidden rounded-3xl liquid-glass-card p-6 shadow-2xl transition-all">
+            {/* Subtle Ambient Reflections (Cyan & Purple Highlights matching Footer) */}
+            <div aria-hidden="true" className="pointer-events-none absolute -left-16 -top-16 h-48 w-48 rounded-full bg-primary/10 blur-3xl transition-opacity duration-500" />
+            <div aria-hidden="true" className="pointer-events-none absolute -right-16 -bottom-16 h-48 w-48 rounded-full bg-secondary/10 blur-3xl transition-opacity duration-500" />
             <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
             <div className="flex items-start gap-4">
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[var(--glass-border)] bg-[var(--glass-bg-subtle)] text-primary shadow-inner">
@@ -150,7 +153,10 @@ export function Contact() {
           </div>
 
           {/* Location Card */}
-          <div className="relative overflow-hidden rounded-3xl liquid-glass-card p-6 shadow-xl">
+          <div className="relative overflow-hidden rounded-3xl liquid-glass-card p-6 shadow-2xl">
+            {/* Subtle Ambient Reflections (Cyan & Purple Highlights matching Footer) */}
+            <div aria-hidden="true" className="pointer-events-none absolute -left-16 -top-16 h-48 w-48 rounded-full bg-primary/10 blur-3xl transition-opacity duration-500" />
+            <div aria-hidden="true" className="pointer-events-none absolute -right-16 -bottom-16 h-48 w-48 rounded-full bg-secondary/10 blur-3xl transition-opacity duration-500" />
             <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
             <div className="flex items-start gap-4">
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[var(--glass-border)] bg-[var(--glass-bg-subtle)] text-secondary shadow-inner">
@@ -171,11 +177,15 @@ export function Contact() {
           </div>
 
           {/* Social Profiles */}
-          <div className="rounded-3xl liquid-glass-card p-6 shadow-xl">
-            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+          <div className="relative overflow-hidden rounded-3xl liquid-glass-card p-6 shadow-2xl">
+            {/* Subtle Ambient Reflections (Cyan & Purple Highlights matching Footer) */}
+            <div aria-hidden="true" className="pointer-events-none absolute -left-16 -top-16 h-48 w-48 rounded-full bg-primary/10 blur-3xl transition-opacity duration-500" />
+            <div aria-hidden="true" className="pointer-events-none absolute -right-16 -bottom-16 h-48 w-48 rounded-full bg-secondary/10 blur-3xl transition-opacity duration-500" />
+            <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
+            <p className="relative z-10 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
               Profiles &amp; Code
             </p>
-            <div className="mt-4 flex flex-wrap gap-3">
+            <div className="relative z-10 mt-4 flex flex-wrap gap-3">
               <a
                 href={portfolio.github}
                 target="_blank"
@@ -203,8 +213,17 @@ export function Contact() {
 
         {/* Right Column: Contact Form */}
         <div className="relative overflow-hidden rounded-3xl liquid-glass-card p-6 sm:p-8 shadow-2xl">
+          {/* Subtle Ambient Reflections (Cyan & Purple Highlights matching Footer) */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -left-20 -top-20 h-56 w-56 rounded-full bg-primary/10 blur-3xl transition-opacity duration-500"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-20 -bottom-20 h-56 w-56 rounded-full bg-secondary/10 blur-3xl transition-opacity duration-500"
+          />
           <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
-          <div className="mb-6">
+          <div className="relative z-10 mb-6">
             <h3 className="font-display text-xl font-bold text-foreground">
               Send a Direct Message
             </h3>

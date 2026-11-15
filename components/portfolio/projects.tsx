@@ -114,22 +114,32 @@ export function Projects() {
               aria-hidden="true"
             />
 
-            {/* Modal Dialog Card */}
+            {/* Modal Dialog Card (Matching Premium Footer Glass Specifications) */}
             <motion.div
               initial={{ opacity: 0, scale: 0.96, y: 16 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 16 }}
               transition={{ type: 'spring', damping: 26, stiffness: 320 }}
-              className="relative z-10 w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-3xl border border-primary/30 bg-[#111121] dark:bg-[#111121] light:bg-white text-foreground p-6 sm:p-8 shadow-2xl focus:outline-none"
+              className="relative z-10 w-full max-w-4xl max-h-[92vh] overflow-y-auto overflow-x-hidden rounded-3xl border border-[var(--glass-border)] bg-[var(--glass-bg)] text-foreground p-6 sm:p-8 backdrop-blur-2xl shadow-2xl focus:outline-none"
               tabIndex={-1}
             >
+              {/* Subtle Ambient Reflections (Cyan & Purple Highlights matching Footer) */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -left-20 -top-20 h-72 w-72 rounded-full bg-primary/10 blur-3xl transition-opacity duration-500"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-20 -bottom-20 h-72 w-72 rounded-full bg-secondary/10 blur-3xl transition-opacity duration-500"
+              />
+
               {/* Close Button with Auto-Focus */}
               <button
                 ref={closeButtonRef}
                 type="button"
                 onClick={() => setSelectedProject(null)}
                 aria-label="Close Case Study (Escape)"
-                className="absolute right-5 top-5 flex h-9 w-9 items-center justify-center rounded-full border border-white/15 dark:border-white/15 light:border-slate-200 bg-[#18182D] dark:bg-[#18182D] light:bg-slate-100 text-muted-foreground transition-colors hover:bg-white/10 hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary outline-none"
+                className="absolute right-5 top-5 flex h-9 w-9 items-center justify-center rounded-full border border-[var(--glass-border)] bg-[var(--surface-hover)] text-muted-foreground backdrop-blur-md transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary outline-none"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -169,7 +179,7 @@ export function Projects() {
               {/* Structured Technical Case Study Breakdown */}
               <div className="mt-6 space-y-6">
                 {/* One-Sentence Summary */}
-                <div className="rounded-2xl border border-primary/20 bg-[#18182D]/70 dark:bg-[#18182D]/70 light:bg-slate-50 p-4">
+                <div className="rounded-2xl border border-[var(--glass-border)] bg-[var(--glass-bg-subtle)] p-4 backdrop-blur-md">
                   <h4 className="text-xs font-bold uppercase tracking-wider text-secondary">
                     Core Value Proposition
                   </h4>
@@ -180,7 +190,7 @@ export function Projects() {
 
                 {/* Problem & Solution Grid */}
                 <div className="grid gap-4 sm:grid-cols-2">
-                  <div className="rounded-2xl border border-red-500/20 bg-red-950/15 light:bg-red-50/50 p-4.5">
+                  <div className="rounded-2xl border border-red-500/20 bg-red-950/20 light:bg-red-50/60 p-4.5 backdrop-blur-md">
                     <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-red-400 light:text-red-600">
                       <AlertCircle className="h-4 w-4" />
                       <span>The Engineering Problem</span>
@@ -190,7 +200,7 @@ export function Projects() {
                     </p>
                   </div>
 
-                  <div className="rounded-2xl border border-emerald-500/20 bg-emerald-950/15 light:bg-emerald-50/50 p-4.5">
+                  <div className="rounded-2xl border border-emerald-500/20 bg-emerald-950/20 light:bg-emerald-50/60 p-4.5 backdrop-blur-md">
                     <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-400 light:text-emerald-600">
                       <CheckCircle2 className="h-4 w-4" />
                       <span>Implemented Solution</span>
@@ -202,7 +212,7 @@ export function Projects() {
                 </div>
 
                 {/* Architecture & Flow */}
-                <div className="rounded-2xl border border-white/10 dark:border-white/10 light:border-slate-200 bg-[#18182D]/50 dark:bg-[#18182D]/50 light:bg-slate-50 p-5">
+                <div className="rounded-2xl border border-[var(--glass-border)] bg-[var(--glass-bg-subtle)] p-5 backdrop-blur-md">
                   <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-primary">
                     <Cpu className="h-4 w-4" />
                     <span>Architecture &amp; Technical Execution</span>
@@ -213,7 +223,7 @@ export function Projects() {
                 </div>
 
                 {/* Documented Contribution */}
-                <div className="rounded-2xl border border-white/10 dark:border-white/10 light:border-slate-200 bg-[#18182D]/50 dark:bg-[#18182D]/50 light:bg-slate-50 p-5">
+                <div className="rounded-2xl border border-[var(--glass-border)] bg-[var(--glass-bg-subtle)] p-5 backdrop-blur-md">
                   <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-secondary">
                     <Layers className="h-4 w-4" />
                     <span>My Documented Contribution</span>
@@ -232,7 +242,7 @@ export function Projects() {
                     {selectedProject.tech.map((t) => (
                       <span
                         key={t}
-                        className="rounded-full border border-primary/20 bg-[#18182D] dark:bg-[#18182D] light:bg-slate-100 px-3 py-1 text-xs font-medium text-foreground"
+                        className="rounded-full border border-[var(--glass-border)] bg-[var(--glass-bg-subtle)] px-3 py-1 text-xs font-medium text-foreground backdrop-blur-sm"
                       >
                         {t}
                       </span>
@@ -242,7 +252,7 @@ export function Projects() {
               </div>
 
               {/* Modal Footer Links */}
-              <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 dark:border-white/10 light:border-slate-200 pt-6">
+              <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--glass-border)] pt-6">
                 <div className="flex flex-wrap items-center gap-3">
                   <a
                     href={selectedProject.github}
@@ -260,7 +270,7 @@ export function Projects() {
                       href={selectedProject.demo}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full border border-secondary/40 bg-[#18182D] dark:bg-[#18182D] light:bg-slate-100 px-5 py-2.5 text-xs font-semibold text-secondary transition-all hover:bg-secondary/15 focus-visible:ring-2 focus-visible:ring-secondary outline-none"
+                      className="inline-flex items-center gap-2 rounded-full border border-[var(--glass-border)] bg-[var(--surface-hover)] px-5 py-2.5 text-xs font-semibold text-secondary transition-all hover:bg-secondary/15 backdrop-blur-md focus-visible:ring-2 focus-visible:ring-secondary outline-none"
                     >
                       <Globe className="h-4 w-4" />
                       <span>Open Live Demo</span>

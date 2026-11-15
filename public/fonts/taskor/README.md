@@ -10,7 +10,7 @@ Supported file formats:
 - `taskor.ttf`
 
 When added, the `@font-face` definition in `app/globals.css` and the CSS variable `--font-brand` will automatically load and render Taskor for:
-- KISHORE.DEV brand marks
+- brand marks
 - Main hero headline name (KISHORE S)
 - Large refractive footer wordmark (KISHORE)
 - Selected short uppercase display labels

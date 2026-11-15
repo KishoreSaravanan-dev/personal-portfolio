@@ -6,10 +6,17 @@
  * Implements 21st.dev Cards Stack by Systaliko UI / YoucefBnm
  * Reference: https://21st.dev/@youcefbnm/components/cards-stack
  * License: MIT
+ *
+ * Stabilized implementation:
+ * - Constant, non-collapsing card layout dimensions (zero height changes)
+ * - CSS visibility/opacity preservation for stacked layers without layout shift
+ * - RAF-throttled scroll tracking with state-change hysteresis
+ * - Opaque non-ghosting backdrops with single stable glass highlight
+ * - No nested backdrop blur in skill chips for 60/120fps hardware acceleration
  */
 
 import React, { useState, useEffect, useRef } from 'react'
-import { motion, useReducedMotion } from 'framer-motion'
+import { useReducedMotion } from 'framer-motion'
 import {
   Code2,
   Server,
@@ -137,33 +144,48 @@ export function Skills() {
   const [activeCardIndex, setActiveCardIndex] = useState(0)
   const cardRefs = useRef<(HTMLDivElement | null)[]>([])
 
-  // Track active card based on individual sticky resting thresholds
+  // RAF-throttled scroll tracking: stable, high-performance, and reflow-free
   useEffect(() => {
     if (reduceMotion) return
 
-    const handleScroll = () => {
+    let rafId: number | null = null
+
+    const updateActiveCard = () => {
       const isMobile = window.innerWidth < 640
       const baseTop = isMobile ? 82 : 96
       const incrementY = isMobile ? 14 : 20
       let currentActive = 0
 
-      cardRefs.current.forEach((el, index) => {
-        if (!el) return
-        const stickyTarget = baseTop + index * incrementY
+      for (let i = 0; i < cardRefs.current.length; i++) {
+        const el = cardRefs.current[i]
+        if (!el) continue
+        const stickyTarget = baseTop + i * incrementY
         const rect = el.getBoundingClientRect()
-        // If this card has arrived at its sticky resting position, it is on top of the stack
-        if (rect.top <= stickyTarget + 15) {
-          currentActive = index
+        // If this card has arrived at its sticky resting position (with 10px hysteresis threshold)
+        if (rect.top <= stickyTarget + 10) {
+          currentActive = i
         }
-      })
+      }
 
-      setActiveCardIndex(currentActive)
+      setActiveCardIndex((prev) => (prev !== currentActive ? currentActive : prev))
+      rafId = null
     }
 
-    window.addEventListener('scroll', handleScroll, { passive: true })
-    handleScroll()
+    const onScroll = () => {
+      if (rafId === null) {
+        rafId = requestAnimationFrame(updateActiveCard)
+      }
+    }
 
-    return () => window.removeEventListener('scroll', handleScroll)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll, { passive: true })
+    updateActiveCard()
+
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+      if (rafId !== null) cancelAnimationFrame(rafId)
+    }
   }, [reduceMotion])
 
   return (
@@ -195,8 +217,8 @@ export function Skills() {
           const isStackedBehind = !reduceMotion && idx < activeCardIndex
 
           // Exact incremental geometry:
-          // Desktop baseTop = 96px (comfortably clears floating navbar with 16px buffer), incrementY = 20px
-          // Mobile baseTop = 82px (clears mobile navbar with 14px buffer), incrementY = 14px
+          // Desktop baseTop = 96px (clears floating navbar with buffer), incrementY = 20px
+          // Mobile baseTop = 82px (clears mobile navbar with buffer), incrementY = 14px
           const stickyTopDesktop = 96 + idx * 20
           const stickyTopMobile = 82 + idx * 14
 
@@ -219,16 +241,16 @@ export function Skills() {
               }}
               className="w-full"
             >
-              {/* Solid Non-Ghosting Card Surface */}
+              {/* Solid Non-Ghosting Card Surface with Invariant Layout Dimensions */}
               <div
                 className={cn(
-                  'relative w-full overflow-hidden rounded-3xl transition-all duration-300',
+                  'relative w-full overflow-hidden rounded-3xl',
+                  'min-h-[380px] sm:min-h-[360px] p-6 sm:p-9',
                   'border shadow-2xl',
                   // 100% Opaque surface: completely eliminates underlying text ghosting
                   'bg-[#0d0f22] dark:bg-[#0c0d1c] light:bg-white',
                   'border-white/12 dark:border-white/12 light:border-slate-200/90',
-                  'shadow-[0_24px_50px_-12px_rgba(0,0,0,0.92)] dark:shadow-[0_24px_50px_-12px_rgba(0,0,0,0.95)] light:shadow-[0_24px_50px_-12px_rgba(0,0,0,0.08)]',
-                  isStackedBehind ? 'p-5 sm:p-6 opacity-90' : 'p-6 sm:p-9'
+                  'shadow-[0_24px_50px_-12px_rgba(0,0,0,0.92)] dark:shadow-[0_24px_50px_-12px_rgba(0,0,0,0.95)] light:shadow-[0_24px_50px_-12px_rgba(0,0,0,0.08)]'
                 )}
               >
                 {/* Top ambient highlight line */}
@@ -241,7 +263,7 @@ export function Skills() {
                 />
 
                 <div className="relative flex flex-col justify-between gap-6">
-                  {/* Header Strip: Number, Icon, Title, and Technology Count Badge */}
+                  {/* Header Strip: Number, Icon, Title, and Technology Count Badge (Always visible on all stacked cards) */}
                   <div className="flex flex-col gap-3 border-b border-border/40 pb-5 sm:flex-row sm:items-center sm:justify-between">
                     <div className="flex items-center gap-3.5">
                       {/* Category Number & Icon Pill */}
@@ -284,41 +306,43 @@ export function Skills() {
                     </span>
                   </div>
 
-                  {/* Body Content: Visible only when NOT stacked behind another card */}
-                  {!isStackedBehind && (
-                    <motion.div
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      transition={{ duration: 0.2 }}
-                      className="flex flex-col gap-6"
-                    >
-                      {/* Concise Description */}
-                      <p className="font-body text-sm sm:text-base leading-relaxed text-muted-foreground">
-                        {category.description}
-                      </p>
+                  {/* Body Content: DOM elements ALWAYS preserved to eliminate layout shifts and height jumping.
+                      When stacked behind, smooth CSS opacity + visibility transition hides text without reflow. */}
+                  <div
+                    className={cn(
+                      'flex flex-col gap-6 transition-opacity duration-200 ease-out',
+                      isStackedBehind
+                        ? 'opacity-0 invisible pointer-events-none'
+                        : 'opacity-100 visible pointer-events-auto'
+                    )}
+                    aria-hidden={isStackedBehind}
+                  >
+                    {/* Concise Description */}
+                    <p className="font-body text-sm sm:text-base leading-relaxed text-muted-foreground">
+                      {category.description}
+                    </p>
 
-                      {/* Technology Chips */}
-                      <div>
-                        <h4 className="mb-3 font-brand text-xs font-bold uppercase tracking-wider text-foreground/80">
-                          Verified Competencies
-                        </h4>
-                        <div className="flex flex-wrap gap-2.5">
-                          {category.skills.map((skill) => (
-                            <span
-                              key={skill.name}
-                              className="group inline-flex items-center gap-2 rounded-2xl border border-white/10 dark:border-white/10 light:border-slate-200 bg-white/5 dark:bg-white/5 light:bg-slate-50 px-4 py-2 font-body text-xs sm:text-sm font-semibold text-foreground backdrop-blur-md shadow-sm transition-all hover:border-primary/50"
-                            >
-                              <CheckCircle2
-                                className="h-3.5 w-3.5 transition-transform group-hover:scale-110"
-                                style={{ color: category.accent }}
-                              />
-                              <span>{skill.name}</span>
-                            </span>
-                          ))}
-                        </div>
+                    {/* Technology Chips: Clean GPU-accelerated chips without heavy nested backdrop filters */}
+                    <div>
+                      <h4 className="mb-3 font-brand text-xs font-bold uppercase tracking-wider text-foreground/80">
+                        Verified Competencies
+                      </h4>
+                      <div className="flex flex-wrap gap-2.5">
+                        {category.skills.map((skill) => (
+                          <span
+                            key={skill.name}
+                            className="group inline-flex items-center gap-2 rounded-2xl border border-white/10 dark:border-white/10 light:border-slate-200 bg-white/5 dark:bg-white/5 light:bg-slate-100 px-4 py-2 font-body text-xs sm:text-sm font-semibold text-foreground shadow-sm transition-all hover:border-primary/50"
+                          >
+                            <CheckCircle2
+                              className="h-3.5 w-3.5 transition-transform group-hover:scale-110"
+                              style={{ color: category.accent }}
+                            />
+                            <span>{skill.name}</span>
+                          </span>
+                        ))}
                       </div>
-                    </motion.div>
-                  )}
+                    </div>
+                  </div>
                 </div>
               </div>
             </CardSticky>

@@ -1,5 +1,5 @@
 import { AnimatedBackground } from '@/components/portfolio/animated-background'
-import { LiquidBackground } from '@/components/portfolio/liquid-background'
+import { ScrollFrameBackground } from '@/components/portfolio/scroll-frame-background'
 import { ProjectTunnelIntro } from '@/components/portfolio/project-tunnel-intro'
 import { Navbar } from '@/components/portfolio/navbar'
 import { Hero } from '@/components/portfolio/hero'
@@ -17,8 +17,8 @@ export default function Page() {
   return (
     <LoadingProvider>
       <div id="top" className="relative min-h-screen" style={{ isolation: 'isolate' }}>
-        {/* ── Background Layer: Liquid Sculpture WebGL Canvas (z-0) & Tint Overlay (z-1) ── */}
-        <LiquidBackground />
+        {/* ── 24-Frame Scroll-Driven Cinematic Background (z-0) ── */}
+        <ScrollFrameBackground />
 
         {/* ── Ambient Layer: Subtle floating particles and cursor glow (z-1, pointer-events: none) ── */}
         <AnimatedBackground />

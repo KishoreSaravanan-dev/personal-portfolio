@@ -62,20 +62,6 @@ export function AnimatedBackground() {
 
   return (
     <div aria-hidden className="pointer-events-none fixed inset-0 z-[1] overflow-hidden">
-      {/* Subtle supplementary ambient glow (low-opacity, allows WebGL sculpture to shine through) */}
-      <div
-        className="aurora-blob absolute -top-40 -left-20 h-[38rem] w-[38rem] rounded-full bg-primary/10 blur-[130px] opacity-30"
-        style={{ animationDuration: '25s' }}
-      />
-      <div
-        className="aurora-blob absolute top-1/3 -right-24 h-[34rem] w-[34rem] rounded-full bg-accent/10 blur-[130px] opacity-30"
-        style={{ animationDelay: '-10s', animationDuration: '30s' }}
-      />
-      <div
-        className="aurora-blob absolute bottom-0 left-1/3 h-[30rem] w-[30rem] rounded-full bg-primary/8 blur-[130px] opacity-25"
-        style={{ animationDelay: '-15s', animationDuration: '28s' }}
-      />
-
       {/* Cursor radial light — very subtle, follows pointer */}
       {isLoaded && (
         <div

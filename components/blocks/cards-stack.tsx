@@ -7,6 +7,7 @@
  * Reference: https://21st.dev/@youcefbnm/components/cards-stack
  *
  * Sticky cards stack displaying one card at a time overlapping the previous card.
+ * Stabilized against layout projection conflicts and 3D subpixel jitter during scroll.
  */
 
 import * as React from 'react';
@@ -29,7 +30,7 @@ export const CardsStackContainer = React.forwardRef<
     <div
       ref={ref}
       className={cn('relative w-full', className)}
-      style={{ perspective: '1000px', ...style }}
+      style={{ ...style }}
       {...props}
     >
       {children}
@@ -62,11 +63,13 @@ export const CardSticky = React.forwardRef<HTMLDivElement, CardStickyProps>(
     return (
       <motion.div
         ref={ref}
-        layout={reduceMotion ? false : 'position'}
+        layout={false}
         style={{
           top: reduceMotion ? undefined : (style?.top !== undefined ? style.top : y),
           zIndex: reduceMotion ? undefined : (style?.zIndex !== undefined ? style.zIndex : z),
           backfaceVisibility: 'hidden',
+          WebkitBackfaceVisibility: 'hidden',
+          willChange: reduceMotion ? undefined : 'top',
           ...style,
         }}
         className={cn(reduceMotion ? 'relative' : 'sticky', className)}

@@ -17,7 +17,7 @@ export default function Page() {
   return (
     <LoadingProvider>
       <div id="top" className="relative min-h-screen" style={{ isolation: 'isolate' }}>
-        {/* ── 24-Frame Scroll-Driven Cinematic Background (z-0) ── */}
+        {/* ── Stable Fixed Cinematic Background (z-0) ── */}
         <ScrollFrameBackground />
 
         {/* ── Ambient Layer: Subtle floating particles and cursor glow (z-1, pointer-events: none) ── */}

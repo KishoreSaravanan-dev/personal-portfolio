@@ -65,7 +65,7 @@ export function ProjectExplorer({ onSelectCaseStudy }: ProjectExplorerProps) {
             files={[
               { name: 'NeuroTriage', meta: 'Next.js · Multi-Agent', art: 'ember' },
               { name: 'ClaimAgent', meta: 'FastAPI · Insurance AI', art: 'dusk' },
-              { name: 'System Architecture.pdf', meta: 'PDF · 1.2 MB' },
+              // { name: 'friends.pdf', meta: 'PDF · 1.2 MB' },
             ]}
             open={openFolderId === 'ai'}
             onOpenChange={(next) => setOpenFolderId(next ? 'ai' : null)}
@@ -93,8 +93,8 @@ export function ProjectExplorer({ onSelectCaseStudy }: ProjectExplorerProps) {
             files={[
               { name: "Agni's Capsule", meta: 'Next.js · Ledger', art: 'ember' },
               { name: 'VibeWork', meta: 'React · Live Canvas', art: 'verdant' },
-              { name: 'Database Schema.sql', meta: '12 SQL Tables' },
-              { name: 'Security Audit.pdf', meta: 'PDF · 320 KB' },
+              // { name: 'Database Schema.sql', meta: '12 SQL Tables' },
+              // { name: 'Security Audit.pdf', meta: 'PDF · 320 KB' },
             ]}
             open={openFolderId === 'fullstack'}
             onOpenChange={(next) => setOpenFolderId(next ? 'fullstack' : null)}
@@ -120,9 +120,9 @@ export function ProjectExplorer({ onSelectCaseStudy }: ProjectExplorerProps) {
             labelPlacement="top-right"
             appear={false}
             files={[
-              { name: 'Core Engine v2', meta: 'WASM · 18 MB', art: 'aurora' },
+              // { name: 'Core Engine v2 preparing', meta: 'WASM · 18 MB', art: 'aurora' },
               { name: 'Local Resume Checker', meta: '64 ATS Rules', art: 'verdant' },
-              { name: 'Parser Benchmarks.pdf', meta: 'PDF · 4 KB' },
+              // { name: 'Parser Benchmarks.pdf', meta: 'PDF · 4 KB' },
             ]}
             open={openFolderId === 'devtools'}
             onOpenChange={(next) => setOpenFolderId(next ? 'devtools' : null)}

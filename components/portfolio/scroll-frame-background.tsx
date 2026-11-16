@@ -6,17 +6,12 @@ import { useTheme } from '@/components/portfolio/theme-context'
 const DARK_BACKGROUND_VIDEO = '/portfolio/Test2.mp4'
 const LIGHT_BACKGROUND_VIDEO = '/portfolio/Test3.mp4'
 
-/**
- * Theme-Aware Stable Video Background
- *
+/*
  * - Dark theme (default): /portfolio/Test6.mp4
  * - Light theme:          /portfolio/Test3.mp4
- *
- * Fixed in background with smooth loop, autoPlay, muted, and playsInline.
  */
 export function ScrollFrameBackground() {
   const { theme } = useTheme()
-  // Default theme is dark
   const isDark = theme !== 'light'
   const backgroundVideo = isDark ? DARK_BACKGROUND_VIDEO : LIGHT_BACKGROUND_VIDEO
 
@@ -38,7 +33,7 @@ export function ScrollFrameBackground() {
           isDark ? 'opacity-75' : 'opacity-55'
         }`}
         style={{
-          filter: 'blur(6px)',
+          filter: 'blur(0.1px)',
           transform: 'scale(1.04)', // Bleed 4% to prevent edge clipping during blur filter
         }}
       >

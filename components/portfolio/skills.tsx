@@ -194,7 +194,7 @@ export function Skills() {
               {/* Translucent Liquid Glass Card Surface with Invariant Layout Dimensions */}
               <div
                 className={cn(
-                  'skill-glass-card relative w-full overflow-hidden rounded-3xl shadow-2xl',
+                  'group relative overflow-hidden rounded-3xl liquid-glass-card p-6 sm:p-8 shadow-2xl transition-all duration-300',
                   'min-h-[380px] sm:min-h-[360px] p-6 sm:p-9'
                 )}
               >

@@ -50,7 +50,6 @@ export function About() {
 
       {/* Editorial Bento Grid */}
       <div className="relative z-10 grid grid-cols-1 gap-6 md:grid-cols-12">
-        {/* ── CARD 1: What I Build (col-span-7) ── */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}

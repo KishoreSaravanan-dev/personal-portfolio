@@ -1,56 +1,105 @@
 # Kishore S — Personal Developer Portfolio
 
-Modern, high-performance personal portfolio for **Kishore S** (Full Stack Developer & AI Engineer), built with Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, and Framer Motion.
+A polished, motion-forward portfolio for **Kishore Saravanan**, a Full Stack Developer and AI Engineer. The site presents selected work, experience, skills, and ways to get in touch in a responsive Next.js experience.
 
-## 🚀 Tech Stack
+## Highlights
 
-- **Framework:** Next.js 16 (App Router)
-- **Library:** React 19
-- **Language:** TypeScript 5
-- **Styling:** Tailwind CSS 4, tw-animate-css
-- **Animations:** Framer Motion
-- **Icons:** Lucide React
-- **Analytics:** Vercel Analytics
+- Modern App Router application built with Next.js and TypeScript
+- Responsive, accessible sections for the hero, about, skills, experience, projects, and contact details
+- Project explorer featuring NeuroTriage, VibeWork, ClaimAgent, Local Resume Checker, and Agni's Capsule
+- Animated visual system using Framer Motion, custom glass UI components, and curated media assets
+- Theme-aware interface with a downloadable resume and Formspree-powered contact form
+- Vercel Analytics integration for production insights
 
-## 📂 Project Showcase
+## Tech Stack
 
-1. **NeuroTriage** — Mobile-first, multilingual health triage application designed for rural communities using hybrid AI and offline rule-based triage.
-2. **VibeWork** — Offline-first AI workplace hub combining task management, knowledge vault, and team collaboration with on-device LLM inference.
-3. **ClaimAgent** — Multi-agent forensic insurance claim investigation pipeline built with FastAPI and Vision-Language Models.
-4. **Local Resume Checker** — Privacy-first local resume and job match analyzer running 100% on-device with spaCy and sentence-transformers.
-5. **Agni's Capsule** — Decentralized, client-side encrypted (AES-256-GCM) digital time capsule and batch memory ledger.
+| Area | Technology |
+| --- | --- |
+| Framework | Next.js 16 (App Router) |
+| UI | React 19, TypeScript |
+| Styling | Tailwind CSS 4, tw-animate-css |
+| Animation | Framer Motion |
+| Components | Base UI, shadcn/ui, Lucide React |
+| Forms | Formspree |
+| Analytics | Vercel Analytics |
 
-## 🛠️ Getting Started
+## Getting Started
 
 ### Prerequisites
 
-- Node.js 18+ (tested on Node 24)
-- npm or pnpm
+- Node.js 18 or later (Node.js 24 was used during development)
+- npm (or pnpm)
 
-### Installation
+### Install and run locally
 
 ```bash
+git clone https://github.com/Kishore-Procode/personal-portfolio.git
+cd personal-portfolio
 npm install
-```
-
-### Local Development
-
-```bash
 npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-### Type Check & Build
+### Production build
 
 ```bash
-# TypeScript validation
-npx tsc --noEmit
-
-# Production build
 npm run build
+npm run start
 ```
 
-## 📄 License
+## Configuration
 
-MIT License. Designed and developed by Kishore S.
+Copy the example environment file before local development:
+
+```bash
+copy .env.example .env.local
+```
+
+On macOS or Linux, use `cp .env.example .env.local` instead. Then update the values as needed:
+
+| Variable | Purpose |
+| --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Canonical public URL used by the site metadata |
+| `NEXT_PUBLIC_FORMSPREE_FORM_ID` | Formspree endpoint identifier for the contact form |
+
+> `.env.local` is ignored by Git. Do not commit private keys or secrets.
+
+## Available Scripts
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Starts the local development server with Webpack |
+| `npm run build` | Creates an optimized production build |
+| `npm run start` | Serves the production build |
+| `npm run lint` | Runs ESLint across the project |
+| `npx tsc --noEmit` | Checks TypeScript types without generating output |
+
+## Project Structure
+
+```text
+app/                  # App Router pages, layout, and global styles
+components/portfolio/ # Portfolio-specific sections and interaction logic
+components/ui/        # Shared visual components
+lib/                  # Portfolio content and supporting utilities
+public/               # Resume, branding, project imagery, and other static assets
+hooks/                # Reusable React hooks
+```
+
+## Content Updates
+
+Most portfolio copy and project information lives in [`lib/portfolio-data.ts`](lib/portfolio-data.ts). Update this file to change profile information, experience, skills, project cards, links, or featured work.
+
+Static portfolio visuals are stored under [`public/portfolio`](public/portfolio). Keep public asset paths aligned with the values in `portfolio-data.ts`.
+
+## Deployment
+
+The project is ready to deploy on [Vercel](https://vercel.com/new). Import the repository, set the environment variables from `.env.example` in the project settings, and deploy.
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
+
+---
+
+Designed and developed by [Kishore S](https://github.com/Kishore-Procode).
